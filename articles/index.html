@@ -1,0 +1,22 @@
+---
+layout: article
+title: "Technical Articles"
+subtitle: "Evidence-based notes, diagnostics and lab write-ups on Java, PostgreSQL and Kafka."
+description: "Technical articles and backend diagnostics by Michal Navratil."
+---
+
+{% assign articles = site.pages | where_exp: "p", "p.path contains 'articles/'" | where_exp: "p", "p.name != 'index.md'" | sort: "date" | reverse %}
+
+{% if articles.size == 0 %}
+No articles published yet.
+{% else %}
+<ul>
+  {% for post in articles %}
+  <li>
+    <a href="{{ post.url }}"><strong>{{ post.title }}</strong></a>
+    {% if post.date %}<span class="small"> · {{ post.date | date: "%Y-%m-%d" }}</span>{% endif %}
+    {% if post.subtitle %}<br><span class="small">{{ post.subtitle }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
