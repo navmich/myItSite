@@ -155,7 +155,7 @@
 <body>
 
   <div class="back">
-    <a href="/">← Michal Navratil</a> · <a href="/articles/">Articles</a>
+    <a href="/">← Michal Navratil</a>{% unless page.url == '/articles/' or page.url == '/articles/index.html' %} · <a href="/articles/">Articles</a>{% endunless %}
   </div>
 
   <article>

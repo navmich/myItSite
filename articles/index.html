@@ -5,7 +5,7 @@ subtitle: "Evidence-based notes, diagnostics and lab write-ups on Java, PostgreS
 description: "Technical articles and backend diagnostics by Michal Navratil."
 ---
 
-{% assign articles = site.pages | where_exp: "p", "p.path contains 'articles/'" | where_exp: "p", "p.name != 'index.md'" | sort: "date" | reverse %}
+{% assign articles = site.pages | where_exp: "p", "p.path contains 'articles/'" | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
 
 {% if articles.size == 0 %}
 No articles published yet.
