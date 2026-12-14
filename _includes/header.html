@@ -1,6 +1,7 @@
 {% assign current_language = site.data.languages | where: 'code', page.lang | first %}
 {% assign public_contacts = site.contact | where: 'published', true %}
-{% assign navigation_pages = site.pages | concat: public_contacts %}
+{% assign public_about = site.about | where: 'published', true %}
+{% assign navigation_pages = site.pages | concat: public_contacts | concat: public_about %}
 <header class="site-header">
   <a class="site-name" href="{{ current_language.prefix | append: '/' | relative_url }}">Michal Navratil</a>
   <nav aria-label="{{ t.navigation_label }}">

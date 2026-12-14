@@ -1,0 +1,51 @@
+fields:
+  - id: employees
+    kind: number
+  - id: hoursPerEmployee
+    kind: number
+  - id: hourlyEmployeeCost
+    kind: currency
+  - id: reductionPercentage
+    kind: percent
+  - id: initialInvestment
+    kind: currency
+  - id: monthlyOperatingCost
+    kind: currency
+common:
+  employees: {default: 3, min: 1, max: 20, step: 1}
+  hoursPerEmployee: {default: 30, min: 0, max: 160, step: 5}
+  reductionPercentage: {default: 70, min: 0, max: 100, step: 5}
+locales:
+  en:
+    locale: en-GB
+    currency: EUR
+    group_separator: ","
+    decimal_separator: "."
+    currency_prefix: "€"
+    currency_suffix: ""
+    hourlyEmployeeCost: {default: 25, min: 10, max: 100, step: 1}
+    initialInvestment: {default: 3000, min: 0, max: 15000, step: 100}
+    monthlyOperatingCost: {default: 100, min: 0, max: 1000, step: 25}
+  cs:
+    locale: cs-CZ
+    currency: CZK
+    group_separator: " "
+    decimal_separator: ","
+    currency_prefix: ""
+    currency_suffix: " Kč"
+    hourlyEmployeeCost: {default: 350, min: 150, max: 1000, step: 25}
+    initialInvestment: {default: 75000, min: 0, max: 300000, step: 5000}
+    monthlyOperatingCost: {default: 2500, min: 0, max: 20000, step: 500}
+results:
+  - id: annualBenefit
+    kind: currency
+    prominent: true
+  - id: payback
+    kind: months
+    prominent: true
+  - id: currentAnnual
+    kind: currency
+  - id: releasedCapacity
+    kind: hours
+  - id: firstYearBenefit
+    kind: currency

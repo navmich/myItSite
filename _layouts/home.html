@@ -3,44 +3,82 @@ layout: default
 ---
 {% assign t = site.data.i18n[page.lang] %}
 {% assign language = site.data.languages | where: 'code', page.lang | first %}
-<section class="introduction" aria-labelledby="intro-title">
+<section class="hero" aria-labelledby="intro-title">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ t.identity }}</p>
+    <h1 id="intro-title">{{ t.home.headline }}</h1>
+    <p class="lead">{{ t.home.intro }}</p>
+    <div class="actions">
+      <a class="button" href="{{ language.prefix | append: '/services/' | relative_url }}">{{ t.home.primary_cta }}</a>
+      <a class="button button-secondary" href="mailto:{{ site.email }}?subject={{ t.home.enquiry_subject | url_encode | replace: '+', '%20' }}">{{ t.home.secondary_cta }}</a>
+    </div>
+    <p class="small">{{ t.home.hero_note }}</p>
+  </div>
   <img src="{{ '/michal_photo.jpg' | relative_url }}" alt="Michal Navratil" class="avatar" width="160" height="160">
-  <h1 id="intro-title">Michal Navratil</h1>
-  <p class="subtitle">{{ t.identity }}</p>
-  <p class="tagline">{{ t.tagline }}</p>
-  {% for paragraph in t.home.intro %}<p>{{ paragraph }}</p>{% endfor %}
 </section>
-{% assign featured = site.services | where: 'published', true | where: 'lang', page.lang | where: 'featured', true | sort: 'order' %}
-{% for service in featured %}
-<section class="callout" aria-labelledby="featured-{{ forloop.index }}">
-  <h2 id="featured-{{ forloop.index }}">{{ service.title | escape }}</h2>
-  <p>{{ service.summary | escape }}</p>
-  <a class="button" href="{{ service.url | relative_url }}">{{ t.home.assessment_cta }}</a>
-</section>
-{% endfor %}
 <section aria-labelledby="services-title">
   <h2 id="services-title">{{ t.home.services_title }}</h2>
   {% include service-list.html %}
-  <p><a href="{{ language.prefix | append: '/services/' | relative_url }}">{{ t.home.services_cta }} →</a></p>
 </section>
-<section aria-labelledby="articles-title">
-  <h2 id="articles-title">{{ t.home.articles_title }}</h2>
-  <p>{{ t.home.articles_intro }}</p>
-  <p>{{ t.home.research_topics }}</p>
-  <p><a href="{{ language.prefix | append: '/articles/' | relative_url }}">{{ t.home.articles_cta }} →</a></p>
+<section class="principles" aria-labelledby="principles-title">
+  <h2 id="principles-title">{{ t.principles.title }}</h2>
+  <div class="principle-pillars">
+    {% for principle in t.principles.items %}
+    <section class="principle-pillar">
+      {% include principle-icon.html id=principle.id %}
+      <h3>{{ principle.title }}</h3>
+      <p>{{ principle.description }}</p>
+    </section>
+    {% endfor %}
+  </div>
 </section>
-<section aria-labelledby="background-title">
-  <h2 id="background-title">{{ t.home.background_title }}</h2>
-  <p>{{ t.home.background }}</p>
-  <p>Java · Spring Boot · PostgreSQL · SQL · Apache Kafka · REST APIs · Hibernate · Docker · Linux · Git</p>
-  <p>{{ t.home.engineering_focus }}</p>
+<section class="approach" aria-labelledby="approach-title">
+  <h2 id="approach-title">{{ t.approach.title }}</h2>
+  <p>{{ t.approach.intro }}</p>
+  <p>{{ t.approach.costs }}</p>
+  <p>{{ t.approach.technology }}</p>
 </section>
-<section aria-labelledby="engagements-title">
-  <h2 id="engagements-title">{{ t.home.engagements_title }}</h2>
+<section aria-labelledby="process-title">
+  <h2 id="process-title">{{ t.process.title }}</h2>
+  <ol class="process" role="list">
+    {% for step in t.process.steps %}
+    <li>
+      <span class="process-number" aria-hidden="true">{{ forloop.index }}</span>
+      <div class="process-copy"><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p>{{ t.process.choice }}</p>
+</section>
+<section aria-labelledby="scenarios-title">
+  <h2 id="scenarios-title">{{ t.scenarios.title }}</h2>
+  <p class="section-note">{{ t.scenarios.notice }}</p>
+  <div class="scenario-grid">
+    {% for scenario in t.scenarios.items %}
+    <section><h3>{{ scenario.title }}</h3><p>{{ scenario.problem }}</p><p class="small">{{ scenario.approach }}</p></section>
+    {% endfor %}
+  </div>
+</section>
+{% include economics-calculator.html %}
+<div class="background-grid">
+  <section aria-labelledby="articles-title">
+    <h2 id="articles-title">{{ t.home.articles_title }}</h2>
+    <p>{{ t.home.articles_intro }}</p>
+    <p><a href="{{ language.prefix | append: '/articles/' | relative_url }}">{{ t.home.articles_cta }} →</a></p>
+  </section>
+  {% assign about_page = site.about | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', 'about' | first %}
+  {% if about_page %}
+  <section aria-labelledby="about-title">
+    <h2 id="about-title">{{ t.home.about_title }}</h2>
+    <p>{{ t.home.about_intro }}</p>
+    <p><a href="{{ about_page.url | relative_url }}">{{ t.home.about_cta }} →</a></p>
+  </section>
+  {% endif %}
+</div>
+<section class="contact-summary" aria-labelledby="contact-title">
+  <h2 id="contact-title">{{ t.home.contact_title }}</h2>
   <p>{{ t.engagements }}</p>
-</section>
-<section aria-labelledby="contact-title">
-  <h2 id="contact-title">{{ t.nav.contact }}</h2>
+  <p><a class="button" href="mailto:{{ site.email }}?subject={{ t.home.enquiry_subject | url_encode | replace: '+', '%20' }}">{{ t.home.secondary_cta }}</a></p>
   <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   {% assign contact_page = site.contact | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', 'contact' | first %}
   {% if contact_page %}<p><a href="{{ contact_page.url | relative_url }}">{{ t.home.contact_cta }} →</a></p>{% endif %}

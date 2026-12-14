@@ -1,0 +1,20 @@
+{% capture all_count %}{% include article-count.html %}{% endcapture %}
+{% assign all_count = all_count | plus: 0 %}
+{% if all_count > 0 %}
+<nav class="category-nav" aria-label="{{ t.articles.category_navigation }}">
+  <ul>
+    <li><a href="{{ language.prefix | append: '/articles/' | relative_url }}"{% unless page.article_category %} aria-current="page"{% endunless %}>{{ t.articles.all }} <span class="category-count">({{ all_count }})</span></a></li>
+    {% assign categories = site.data.article_categories | sort: 'order' %}
+    {% for category in categories %}
+      {% capture category_count %}{% include article-count.html category=category.id %}{% endcapture %}
+      {% assign category_count = category_count | plus: 0 %}
+      {% assign category_page = site.pages | where: 'article_category', category.id | where: 'lang', page.lang | first %}
+      {% if category_count > 0 and category_page %}
+    <li><a href="{{ category_page.url | relative_url }}"{% if page.article_category == category.id %} aria-current="page"{% endif %}>{{ t.article_categories[category.id].short }} <span class="category-count">({{ category_count }})</span></a></li>
+      {% else %}
+    <li><span class="category-disabled" aria-disabled="true">{{ t.article_categories[category.id].short }} <span class="category-count">({{ category_count }})</span></span></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

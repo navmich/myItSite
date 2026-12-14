@@ -4,24 +4,26 @@ lang: en
 translation_key: contact
 section: contact
 published: true
-title: Contact
-description: Discuss a business workflow, system integration or focused software development project with Michal Navratil.
+title: Discuss your problem
+description: Describe the workflow you would like to improve and the systems involved. Contact Michal Navratil about a practical next step.
 permalink: /contact/
 ---
 
 **Michal Navratil** — Independent Software Engineer & Integration Consultant
 
+Tell me what takes unnecessary time, where information gets lost or what you would like your systems to do better. A short description is enough to start.
+
+[Discuss your problem](mailto:michal@michalnavratil.com?subject=Business%20workflow%20enquiry){: .button}
+
 [michal@michalnavratil.com](mailto:michal@michalnavratil.com)
 
-Available for selected consulting, integration and automation projects, custom software development and B2B software engineering engagements. Remote collaboration and on-site engagements by arrangement.
+## Useful information for your first message
 
-## What to include in your enquiry
+- What happens today and what causes difficulty.
+- Which applications or systems are involved.
+- What outcome would make a difference.
+- Any relevant timing, access or operational constraints.
 
-- A brief description of the current problem or workflow.
-- The systems involved and how information moves between them.
-- Your desired outcome.
-- Relevant operational constraints, such as timing, access or continuity of service.
+Please leave out credentials and confidential customer data. We can agree on the information needed for a defined next step.
 
-A short description is enough to start. Please leave out credentials and confidential customer data.
-
-[Discuss your workflow](mailto:michal@michalnavratil.com?subject=Workflow%20enquiry){: .button}
+Remote collaboration and on-site engagements are available by arrangement. I take on selected consulting, integration, automation and software development work, including B2B engineering contracts.

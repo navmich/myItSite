@@ -3,7 +3,7 @@
 <head>
   {% include head.html %}
 </head>
-<body>
+<body class="layout-{{ page.layout | escape }}">
   {% assign t = site.data.i18n[page.lang] %}
   <a class="skip-link" href="#main">{{ t.skip_link }}</a>
   {% include header.html %}

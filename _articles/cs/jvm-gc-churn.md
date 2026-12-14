@@ -3,6 +3,7 @@ layout: article
 lang: cs
 translation_key: jvm-gc-churn
 section: articles
+category: technical
 published: false
 permalink: /cs/articles/jvm-gc-churn.html
 title: "Chování G1 GC při intenzivní alokaci krátkodobých objektů"

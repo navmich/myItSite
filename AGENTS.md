@@ -37,6 +37,7 @@ If a simpler solution satisfies the requirements, prefer it. Do not sacrifice co
 - Keep shared HTML, CSS and navigation centrally maintained.
 - Use standard HTML and CSS whenever sufficient.
 - The site must remain functional with JavaScript disabled.
+- The homepage economics calculator is an explicitly authorised exception: use a small standalone vanilla JavaScript file with no dependencies. Keep all input and calculations in the browser, without transmission, storage or tracking. Provide a readable static example from the same default assumptions when JavaScript is unavailable. Navigation, language switching and content listings must remain independent of JavaScript.
 - Do not introduce React, Vite, SPA frameworks, a backend, a database, a CMS or external runtime dependencies without explicit approval.
 - Do not add plugins, packages, build steps or third-party services unless necessary and explicitly approved.
 - Follow existing repository conventions unless the task requires changing them.
@@ -161,6 +162,8 @@ Preserve the existing restrained visual identity:
 - Simple shared navigation.
 - Minimal visual decoration.
 
+Represent Pragmatism, Economics and Reliability using the shared, accessible outline SVG icons. Keep the homepage focused on business needs; detailed technology information belongs on the About pages.
+
 Use semantic HTML, logical heading hierarchy, accessible links, descriptive image alternative text and visible keyboard focus.
 
 Ensure responsive behaviour on mobile and desktop. Navigation may wrap naturally on small screens. Code blocks and wide tables should scroll horizontally without breaking the page layout.
@@ -192,6 +195,7 @@ Before declaring a change complete, perform checks appropriate to its scope:
 - Confirm draft or archived content is not included in the published output when relevant.
 - Check mobile responsiveness and accessibility when changing the layout.
 - Verify the website remains usable without JavaScript.
+- When changing the economics calculator, verify both locales, default and changed inputs, zero values, non-positive net benefit, payback, annualisation, reset and the static fallback. Test actual browser interaction where available and ensure entered values do not create network requests or persistent storage.
 - Inspect the final diff for unrelated changes, duplicated content and accidental regressions.
 - Remove temporary test content and generated artefacts that do not belong in version control.
 

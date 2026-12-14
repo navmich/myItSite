@@ -1,0 +1,16 @@
+{% assign report = page.sample_report %}
+{% assign report_file = site.static_files | where: 'path', report.file | first %}
+{% assign report_title = report.title | default: '' | strip %}
+{% assign report_description = report.description | default: '' | strip %}
+{% if report.published == true and report_file and report.lang == page.lang and report_title != '' and report_description != '' %}
+  {% assign t = site.data.i18n[page.lang] %}
+  {% assign report_language = site.data.languages | where: 'code', report.lang | first %}
+<section class="sample-report" aria-labelledby="sample-report-title">
+  <h2 id="sample-report-title">{{ report_title | escape }}</h2>
+  <p class="eyebrow">{{ t.sample_report.illustrative }}</p>
+  <p>{{ report_description | escape }}</p>
+  {% assign cover_file = site.static_files | where: 'path', report.cover | first %}
+  {% if cover_file %}<img class="report-cover" src="{{ cover_file.path | relative_url }}" alt="{{ report_title | escape }}" loading="lazy">{% endif %}
+  <p><a href="{{ report_file.path | relative_url }}">{{ t.sample_report.view }} (PDF, <span lang="{{ report.lang }}">{{ report_language.name }}</span>)</a></p>
+</section>
+{% endif %}

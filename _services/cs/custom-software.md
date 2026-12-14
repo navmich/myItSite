@@ -26,4 +26,4 @@ Před realizací si vymezíme požadavky, omezení a podmínky převzetí. Upře
 
 Způsob předání, odpovědnost za nasazení, ověření a případná další údržba jsou součástí dohody o rozsahu. Větší požadavek může být potřeba zúžit nebo rozdělit na samostatně užitečné kroky.
 
-Pokud stačí existující nástroj nebo propojení systémů, doporučím tuto možnost. S posouzením, zda má vývoj na míru smysl, může pomoci [analýza firemních systémů a možností jejich propojení]({% link _services/cs/integration-assessment.md %}).
+Pokud stačí existující nástroj nebo propojení systémů, doporučím tuto možnost. S posouzením, zda má vývoj na míru smysl, může pomoci [analýza firemních systémů]({% link _services/cs/integration-assessment.md %}).

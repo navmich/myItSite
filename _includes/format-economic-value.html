@@ -1,0 +1,15 @@
+{%- assign precision = include.precision | default: 0 -%}
+{%- assign parts = include.value | abs | round: precision | append: '' | split: '.' -%}
+{%- assign digits = parts[0] | split: '' | reverse -%}
+{%- capture reversed -%}
+  {%- for digit in digits -%}
+    {{- digit -}}
+    {%- assign position = forloop.index | modulo: 3 -%}
+    {%- if position == 0 and forloop.last == false -%}{{ include.format.group_separator }}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if include.value < 0 -%}−{%- endif -%}
+{%- if include.kind == 'currency' -%}{{ include.format.currency_prefix }}{%- endif -%}
+{{- reversed | split: '' | reverse | join: '' -}}
+{%- if precision > 0 -%}{{ include.format.decimal_separator }}{{ parts[1] | default: '0' }}{%- endif -%}
+{%- if include.kind == 'currency' -%}{{ include.format.currency_suffix }}{%- endif -%}

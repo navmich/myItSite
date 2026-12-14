@@ -3,6 +3,7 @@
 <ul class="service-list">
   {% for service in services %}
   <li>
+    {% if service.featured %}<p class="eyebrow">{{ t.services.featured }}</p>{% endif %}
     <{{ service_heading }}><a href="{{ service.url | relative_url }}">{{ service.title | escape }}</a></{{ service_heading }}>
     <p>{{ service.summary | escape }}</p>
   </li>

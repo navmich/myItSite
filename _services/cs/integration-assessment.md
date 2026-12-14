@@ -1,80 +1,68 @@
 ---
 lang: cs
 translation_key: integration-assessment
-title: Analýza firemních systémů a možností jejich propojení
+title: Analýza firemních systémů
 subtitle: Méně ruční práce, lepší využití stávajícího softwaru a spolehlivější tok informací ve firmě.
-description: Analýza konkrétního pracovního postupu, ručních činností a možností propojení stávajících firemních systémů.
-summary: Hledání možností, jak omezit ruční práci, zlepšit předávání informací, propojit oddělené aplikace a zjednodušit firemní procesy.
+description: Posouzení konkrétního pracovního postupu, možností propojení a automatizace s doporučeními před investicí do realizace.
+summary: Zjistěte, kde práci komplikují ruční činnosti a nepropojené systémy, a porovnejte vhodná zlepšení před investicí.
 permalink: /cs/services/integration-assessment/
 published: true
 featured: true
 order: 10
-cta: Probrat váš pracovní postup
-enquiry_subject: Analýza firemních systémů – úvodní konzultace
+cta: Probrat váš problém
+enquiry_subject: Analýza firemních systémů – poptávka
 ---
 
-Pokud pracovní postup stojí na přepisování údajů mezi aplikacemi, oddělených tabulkách nebo ruční přípravě reportů, nákup dalšího systému nemusí být nejlepším prvním krokem. Pomohu vám zmapovat současný stav a posoudit praktická zlepšení dříve, než se rozhodnete pro realizaci.
+Před nákupem další aplikace nebo zadáním vývoje je užitečné pochopit, co práci skutečně komplikuje. Posoudím **jeden dohodnutý pracovní postup nebo problém s propojením systémů** a porovnám praktické možnosti zlepšení, včetně lepšího využití nástrojů, které už máte.
 
-Analýza se zaměřuje na **jeden jasně vymezený pracovní postup nebo problém s propojením systémů**. Je určena zejména majitelům a vedoucím menších a středních firem ve výrobě, stavebnictví, logistice, správě nemovitostí, obchodu nebo službách.
+Dostanete písemnou analýzu a doporučení seřazená podle priority. Rozsah, výstupy a pevnou cenu analýzy si dohodneme před zahájením práce. O případné realizaci se rozhodnete samostatně.
 
-## Jaké problémy lze prozkoumat
+{% include service-cta.html %}
 
-Jde o příklady možného zadání, nikoli o popisy dřívějších zákaznických projektů:
+## Poznáváte některou z těchto situací?
 
-- Zaměstnanci ručně přepisují stejné údaje mezi aplikacemi.
-- Pracovní postup je roztříštěný mezi e-maily, tabulky a nepropojený software.
-- V různých systémech jsou duplicitní nebo vzájemně nesouhlasící informace.
-- Administrativa se opakuje a reporty se připravují ručně se zpožděním.
-- Chybí propojení účetnictví, skladu, CRM nebo provozního softwaru.
-- Chybí přehled o zakázkách nebo provozních úkolech.
-- Stávající aplikace nedostatečně podporuje konkrétní pracovní postup.
+- Stejné údaje se přepisují mezi e-maily, tabulkami, účetnictvím, skladem nebo CRM.
+- Příprava reportů zabírá čas, záznamy si odporují nebo chybí přehled o zakázkách a úkolech.
+- Opakovaný postup spotřebovává čas, ale není jasné, zda pomůže jeho změna, existující nástroj nebo propojení aplikací.
 
-## Na co se analýza zaměřuje
+## Na co se podívám
 
-Zmapuji příslušný pracovní postup, aplikace a tok dat. Prověřím dostupná API, exporty a možnosti propojení. Hledám ruční činnosti, duplicity a možná místa vzniku nesrovnalostí. Posoudím, zda pomůže zjednodušení postupu, existující nástroj, propojení aplikací nebo účelový software.
-
-Zohledňuji technickou proveditelnost, náročnost realizace a očekávaný přínos pro firmu. Nejde o prověření celé organizace ani o finanční, právní, regulatorní či účetní certifikaci.
-
-## Jak spolupráce probíhá
-
-1. Probereme problém a požadovaný výsledek.
-2. Před zahájením práce si dohodneme rozsah, potřebné podklady, výstupy a pevnou cenu analýzy.
-3. Projdu vybraný postup a související systémy, na dálku nebo při osobní návštěvě.
-4. Identifikuji a posoudím možnosti zlepšení.
-5. Předám písemnou zprávu s doporučeními seřazenými podle priority.
-6. Podle zájmu se samostatně domluvíme na realizaci a následném ověření výsledků.
-
-Kde je to praktické, upřednostňuji přístup pouze pro čtení a existující datové exporty. Přístupy i provozní omezení si dohodneme předem.
+Zmapuji příslušné kroky, aplikace a tok dat. Prověřím dostupná API a exporty, ruční činnosti, duplicity a možná místa vzniku nesrovnalostí. Nejdřív posoudím zjednodušení postupu, potom stávající nástroje, podporované propojení a případně účelový vývoj, pokud má opodstatnění.
 
 ## Co dostanete
 
-Podle dohodnutého rozsahu a dostupných podkladů může písemná zpráva obsahovat:
+Písemná zpráva odpovídá dohodnutému rozsahu a dostupným podkladům. Může obsahovat:
 
-- Shrnutí současného stavu a mapu příslušného postupu a systémů.
-- Zjištěné neefektivní činnosti a chybějící propojení, včetně pozorování a dostupných důkazů.
-- Doporučená zlepšení a vhodné alternativy mezi existujícími produkty.
-- Možnosti propojení systémů nebo vývoje na míru.
-- Odhad náročnosti realizace a očekávaných přínosů včetně použitých předpokladů.
-- Rizika, otevřené otázky a další kroky seřazené podle priority.
+- Srozumitelný přehled současného postupu a souvisejících systémů.
+- Potvrzená zjištění a pozorování, o která se opírají.
+- Praktické možnosti řešení, včetně změny postupu nebo využití existujícího softwaru.
+- Odhad náročnosti realizace, očekávaných přínosů a průběžných nákladů.
+- Rizika, předpoklady, otevřené otázky a omezení.
+- Další kroky podle priority a návrh ověření výsledků.
 
-Potvrzená zjištění odděluji od doporučení a předpokladů. Analýza nezaručuje nalezení úspor ani jednoznačné příčiny problému. Pokud podklady neumožňují spolehlivý závěr, ve zprávě to uvedu.
+Potvrzená zjištění odděluji od doporučení a předpokladů. Uvidíte tak, co je doložené a co je ještě potřeba ověřit.
 
-## Realizace je samostatné rozhodnutí
+{% include sample-report.html %}
 
-Doporučení můžete realizovat vlastními silami nebo si vyžádat samostatný návrh implementace. Může jít například o propojení přes API, automatické importy a exporty, synchronizaci a kontrolu shody dat, pravidelně spouštěné úlohy, reporting, malé účelové aplikace nebo sledování provozu vytvořených integrací.
+## Jak spolupráce probíhá
 
-Více najdete u služeb [Propojení softwaru a automatizace]({% link _services/cs/software-integration.md %}) a [Vývoj softwaru na míru]({% link _services/cs/custom-software.md %}). Rozsah a cenu implementace i následné údržby domlouváme samostatně.
+1. Popíšete problém, používané systémy a požadovaný výsledek.
+2. Dohodneme si konkrétní rozsah, potřebné podklady, výstupy a cenu.
+3. Projdu postup na dálku nebo osobně, přednostně s přístupem pouze pro čtení a existujícími exporty.
+4. Probereme písemnou analýzu, priority a možné další kroky.
 
-## Zásady práce
+Doporučení můžete realizovat vlastními silami nebo si vyžádat samostatný návrh [propojení softwaru a automatizace]({% link _services/cs/software-integration.md %}) či [vývoje softwaru na míru]({% link _services/cs/custom-software.md %}). Rozsah a cenu realizace i následné údržby domlouváme zvlášť.
 
-- Nejdřív porozumět, potom realizovat.
-- Zjednodušovat před automatizací.
-- Propojovat před nahrazováním.
-- Vytvářet jen to, co je potřeba.
-- Chránit stávající data a kontinuitu provozu.
-- Kde je to praktické, ověřovat výsledky.
-- Jasně sdělovat omezení a nejistoty.
+## Dává změna ekonomický smysl?
+
+Porovnávám očekávané omezení ruční práce, chyb nebo zpoždění s náklady a složitostí řešení. Zohledňuji licence, provoz, údržbu, zaškolení zaměstnanců a závislost na dodavateli, nejen počáteční cenu realizace.
+
+Uvolněný čas zaměstnanců je kapacita, kterou lze využít jinde; automaticky nejde o úsporu peněz. Pokud je vhodnější zachovat současný způsob práce nebo upravit jen malou část postupu, mělo by to z doporučení jasně vyplynout.
+
+Vztah mezi uvolněnou kapacitou a náklady si můžete vyzkoušet v [ekonomické kalkulačce]({{ '/cs/#economics-calculator' | relative_url }}). Hodnoty jsou ilustrační předpoklady, nikoli cenová nabídka.
 
 ## Rozsah a cena
 
-Rozsah, výstupy a pevnou cenu analýzy si dohodneme před zahájením práce. Napište mi stručně, jak daný postup funguje, jaké systémy používáte a čeho chcete dosáhnout.
+Analýza se týká dohodnutého postupu. Nejde o neomezené prověření celé firmy ani o finanční, právní, regulatorní či účetní certifikaci. Dostupné podklady nemusí umožnit určení jednoznačné příčiny a nelze zaručit zlepšení ani úspory.
+
+Rozsah, písemné výstupy a pevnou cenu analýzy si dohodneme před zahájením práce. Pro začátek mi stačí stručně popsat současnou situaci.

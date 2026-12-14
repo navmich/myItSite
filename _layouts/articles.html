@@ -1,27 +1,34 @@
 ---
-layout: page
+layout: default
 ---
 {% assign t = site.data.i18n[page.lang] %}
-<p>{{ t.articles.intro }}</p>
-{% assign articles = site.articles | where: 'published', true | sort: 'date' | reverse %}
-{% assign shown_keys = '|' %}
-<ul class="article-list">
-  {% for post in articles %}
-    {% assign marker = post.translation_key | prepend: '|' | append: '|' %}
-    {% unless shown_keys contains marker %}
-      {% assign variants = articles | where: 'translation_key', post.translation_key %}
-      {% assign selected = variants | where: 'lang', page.lang | first %}
-      {% unless selected %}{% assign selected = variants | where: 'lang', site.default_lang | first | default: post %}{% endunless %}
-      {% assign article_language = site.data.languages | where: 'code', selected.lang | first %}
-  <li>
-    <h2><a href="{{ selected.url | relative_url }}" lang="{{ selected.lang }}" hreflang="{{ selected.lang }}">{{ selected.title | escape }}</a></h2>
-    {% if selected.date %}<time class="small" datetime="{{ selected.date | date: '%Y-%m-%d' }}">{{ selected.date | date: '%Y-%m-%d' }}</time>{% endif %}
-    {% if selected.lang != page.lang %}<p class="language-notice">{{ t.articles.other_language }} <span lang="{{ selected.lang }}">{{ article_language.name }}</span></p>{% endif %}
-    {% if selected.subtitle %}<p lang="{{ selected.lang }}">{{ selected.subtitle | escape }}</p>{% endif %}
-  </li>
-      {% assign shown_keys = shown_keys | append: post.translation_key | append: '|' %}
-    {% endunless %}
+{% assign language = site.data.languages | where: 'code', page.lang | first %}
+{% capture category_ids %}{% include article-category-ids.html %}{% endcapture %}
+{% assign active_categories = category_ids | split: '|' %}
+{% if page.article_category and active_categories contains page.article_category %}
+  <h1>{{ page.title | escape }}</h1>
+  <p class="page-intro">{{ t.article_categories[page.article_category].description }}</p>
+  {% include article-category-nav.html %}
+  {% include article-list.html category=page.article_category heading='h2' %}
+{% elsif page.article_category %}
+  <h1>{{ t.nav.articles }}</h1>
+  <p class="page-intro">{{ t.articles.intro }}</p>
+  {% include article-category-nav.html %}
+  <p><a href="{{ language.prefix | append: '/articles/' | relative_url }}">{{ t.articles.back }}</a></p>
+{% else %}
+  <h1>{{ page.title | escape }}</h1>
+  <p class="page-intro">{{ t.articles.intro }}</p>
+  {% include article-category-nav.html %}
+  {% assign categories = site.data.article_categories | sort: 'order' %}
+  {% for category in categories %}
+    {% if active_categories contains category.id %}
+  <section class="article-category" aria-labelledby="category-{{ category.id }}">
+    <h2 id="category-{{ category.id }}">{{ t.article_categories[category.id].title }}</h2>
+    <p>{{ t.article_categories[category.id].description }}</p>
+    {% include article-list.html category=category.id %}
+  </section>
+    {% endif %}
   {% endfor %}
-</ul>
-{% if articles.size == 0 %}<p>{{ t.articles.empty }}</p>{% endif %}
+  {% if active_categories.size == 0 %}<p>{{ t.articles.empty }}</p>{% endif %}
+{% endif %}
 {{ content }}

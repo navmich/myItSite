@@ -1,0 +1,10 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign language = site.data.languages | where: 'code', page.lang | first %}
+{% capture technical_count %}{% include article-count.html category='technical' %}{% endcapture %}
+{% assign technical_count = technical_count | plus: 0 %}
+{% assign technical_page = site.pages | where: 'article_category', 'technical' | where: 'lang', page.lang | first %}
+{% if technical_count > 0 and technical_page %}
+<p><a href="{{ technical_page.url | relative_url }}">{{ t.about.technical_articles }} →</a></p>
+{% else %}
+<p><a href="{{ language.prefix | append: '/articles/' | relative_url }}">{{ t.home.articles_cta }} →</a></p>
+{% endif %}

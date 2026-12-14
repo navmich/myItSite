@@ -11,6 +11,8 @@ kramdown:
   syntax_highlighter: rouge
 
 collections:
+  about:
+    output: true
   articles:
     output: true
   contact:
@@ -26,10 +28,18 @@ defaults:
       layout: page
   - scope:
       path: ""
+      type: about
+    values:
+      layout: page
+      section: about
+      published: false
+  - scope:
+      path: ""
       type: articles
     values:
       layout: article
       section: articles
+      category: technical
       published: false
   - scope:
       path: ""
@@ -55,3 +65,4 @@ exclude:
   - .idea
   - "*.iml"
   - .DS_Store
+  - website.zip

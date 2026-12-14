@@ -1,5 +1,4 @@
 identity: Independent Software Engineer & Integration Consultant
-tagline: Business systems integration · Process automation · Backend reliability
 skip_link: Skip to content
 navigation_label: Main navigation
 language_label: Language
@@ -8,28 +7,136 @@ nav:
   home: Home
   services: Services
   articles: Articles
+  about: About
   contact: Contact
-service_cta: Discuss your project
-engagements: Available for selected consulting, integration and automation projects, custom software development and B2B software engineering engagements. Remote collaboration and on-site engagements by arrangement.
+service_cta: Discuss your problem
+engagements: Available for selected consulting, integration, automation and software development engagements, including B2B engineering contracts. Remote and on-site collaboration by arrangement.
 home:
-  intro:
-    - I am an independent software engineer and integration consultant focused on connecting business systems, simplifying workflows and building reliable software solutions.
-    - My approach starts with understanding the actual problem. I prefer existing tools and straightforward integrations wherever possible, and develop custom software only when it creates meaningful value.
-  assessment_cta: Explore the assessment
-  services_title: How I can help
-  services_cta: View all services
-  articles_title: Technical Articles & Research
-  articles_intro: Reproducible technical experiments, investigations and engineering write-ups. I use laboratory work to explore system behaviour and document the evidence and its limits.
-  research_topics: Topics of interest include Kafka, PostgreSQL, transactions, data consistency, idempotency, retries, event replay, observability and performance diagnostics.
-  articles_cta: Read the articles
-  background_title: Engineering background
-  background: I have over eight years of software development experience. My main stack is Java, Spring Boot, PostgreSQL and Apache Kafka.
-  engineering_focus: My technical focus includes reliable data flows, transaction boundaries, concurrency and observability.
-  engagements_title: Professional engagements
-  contact_cta: What to include in an enquiry
+  headline: Less manual work. Better use of your existing systems.
+  intro: I help businesses simplify operations, connect existing software and automate repetitive work without unnecessarily replacing the tools they already use.
+  primary_cta: Explore services
+  secondary_cta: Discuss your problem
+  enquiry_subject: Business workflow enquiry
+  hero_note: From understanding the problem to implementing a solution that makes economic sense.
+  services_title: A practical starting point
+  articles_title: Articles & Insights
+  articles_intro: Articles on business efficiency, technology decisions and reliable software engineering. Practical business perspectives alongside reproducible technical experiments.
+  articles_cta: Browse the articles
+  about_title: About me
+  about_intro: I am an independent software engineer and integration consultant with over eight years of software development experience. I connect practical business needs with maintainable software solutions.
+  about_cta: More about my background and approach
+  contact_title: What would you like to improve?
+  contact_cta: What to include in your enquiry
+approach:
+  title: Not every problem needs new software.
+  intro: Technology is a means, not an objective. I first look for unnecessary work that can be removed, then consider how to make better use of existing tools. Solutions should remain understandable, maintainable and reliable.
+  costs: I consider the total cost — assessment, implementation, licensing, operation, maintenance and training — against the value the change can realistically create.
+  technology: Conventional software is preferable when it solves the problem adequately. AI is another possible tool when its benefits justify the costs and risks, including privacy, reliability and human verification.
+principles:
+  title: Three principles behind my work
+  items:
+    - id: pragmatism
+      title: Pragmatism
+      description: The simplest solution that adequately solves the problem.
+    - id: economics
+      title: Economics
+      description: The value of a solution must justify its total cost.
+    - id: reliability
+      title: Reliability
+      description: Correct, predictable and sustainable operation.
+process:
+  title: From understanding to a working solution
+  steps:
+    - title: Assessment
+      description: Understand the process and current situation.
+    - title: Recommendations
+      description: Compare suitable options, benefits and total costs.
+    - title: Implementation
+      description: Implement the agreed solution.
+    - title: Verification
+      description: Check the result against the agreed criteria.
+  choice: The engagement may end with the assessment alone. You can implement the recommended changes yourself or ask me to carry them out. Existing tools or integrations may be sufficient; custom software development is optional.
+scenarios:
+  title: Problems worth looking into
+  notice: Illustrative situations and possible approaches, not previous customer projects or promised results. Feasibility depends on the available systems, data and access.
+  items:
+    - title: Disconnected production records
+      problem: Production is tracked in spreadsheets, inventory in another application and accounting in an ERP system.
+      approach: A possible approach is to connect available data sources and automate reconciliation and reporting.
+    - title: Completed work waiting for invoicing
+      problem: In construction and field services, work and materials are recorded separately from invoicing.
+      approach: Linking operational records with accounting may help identify completed work that has not yet been invoiced.
+    - title: Repeated transfers of orders and stock data
+      problem: Retail and distribution staff move product, order and inventory data between applications by hand.
+      approach: Supported data exchanges can be automated, with checks for missing or inconsistent records.
+    - title: Fragmented property maintenance information
+      problem: Maintenance tasks, quotations, invoices and supplier communications are spread across several tools.
+      approach: Relevant information could be consolidated, with scheduled reporting and maintenance tracking.
+    - title: Customer enquiries missed during field work
+      problem: Tradespeople cannot always answer incoming calls while working.
+      approach: Structured enquiry recording and appointment coordination may help. An AI telephone assistant is one possible option, subject to reliability, privacy and cost requirements.
+    - title: Manual document entry
+      problem: Employees copy information from invoices, purchase orders and delivery notes into business systems.
+      approach: Document processing, OCR or AI may support extraction and validation, with human checks before uncertain information enters the system.
+calculator:
+  title: Is automation worth the investment?
+  intro: Adjust the assumptions to compare the value of released employee capacity with the initial investment and ongoing costs.
+  notice: Illustrative assumptions, not a quotation, guarantee or result from a customer engagement.
+  no_script: Interactive calculation requires JavaScript. This static example uses the default assumptions shown below.
+  inputs_label: Economic assumptions
+  input_help: Use the sliders or enter values directly. Numerical entries use the displayed range and step.
+  investment_help: Include assessment, implementation, setup, migration and training where applicable.
+  step: Step
+  invalid: Enter a value within the displayed range and step. Results retain the last valid assumptions until the entry is corrected.
+  reset: Reset values
+  updated: Results updated.
+  reset_message: Default assumptions restored. Results updated.
+  results_title: Estimated economic value
+  months: months
+  hours: h / month
+  no_payback: The investment does not pay back under these assumptions.
+  rounding: Displayed figures are rounded. Calculations use unrounded values.
+  capacity_note: Released employee capacity is not guaranteed cash savings and does not automatically reduce payroll. The estimated value depends on whether the released time can be used productively or actual expenditure reduced. Outcomes also depend on the assumptions being achieved.
+  privacy: All calculations run in your browser. Entered values are not transmitted, stored or tracked.
+  fields:
+    employees: Number of employees involved
+    hoursPerEmployee: Monthly hours of manual work per employee
+    hourlyEmployeeCost: Total hourly employee cost
+    reductionPercentage: Expected reduction in manual work
+    initialInvestment: Total one-off investment
+    monthlyOperatingCost: Additional monthly operating and maintenance costs
+  units:
+    employees: ""
+    hoursPerEmployee: h / month
+    reductionPercentage: "%"
+  results:
+    annualBenefit: Potential net annual recurring economic benefit
+    payback: Estimated value-based payback
+    currentAnnual: Current annual value of manual work
+    releasedCapacity: Released employee capacity
+    firstYearBenefit: Potential first-year benefit after the initial investment
+about:
+  technical_articles: Explore technical articles and experiments
 services:
-  intro: I start with the workflow and the desired outcome. Depending on the problem, the next step may be an assessment, an integration or a focused software solution. Scope and deliverables are agreed before work begins.
+  intro: Start with a defined problem. I can assess the options, connect existing software or develop a focused solution when existing tools are insufficient. Scope and deliverables are agreed before work begins.
+  featured: Suggested starting point
 articles:
-  intro: Technical experiments, diagnostics and engineering write-ups with a focus on reproducibility and evidence. Articles are shown in your selected language where a translation exists.
+  intro: Practical perspectives on business and technology, alongside technical investigations into reliable software. Translations are preferred where available; articles in other languages are clearly labelled.
   other_language: "Available in:"
   empty: No articles published yet.
+  all: All articles
+  category_navigation: Article categories
+  back: Back to all articles
+  reading_minutes: min read
+article_categories:
+  business:
+    title: Business & Technology
+    short: Business
+    description: Practical perspectives on business efficiency, technology decisions, process improvement and the economics of software.
+  technical:
+    title: Engineering & Technical Research
+    short: Technical
+    description: Reproducible experiments, technical investigations and practical knowledge about reliable software systems.
+sample_report:
+  illustrative: Illustrative sample — not a customer engagement
+  view: View the sample report

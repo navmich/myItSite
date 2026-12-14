@@ -1,5 +1,4 @@
-identity: Nezávislý softwarový inženýr a konzultant pro integraci systémů
-tagline: Propojení firemních systémů · Automatizace procesů · Spolehlivost backendu
+identity: Nezávislý technologický konzultant a softwarový inženýr
 skip_link: Přejít na obsah
 navigation_label: Hlavní navigace
 language_label: Jazyk
@@ -8,28 +7,136 @@ nav:
   home: Úvod
   services: Služby
   articles: Články
+  about: O mně
   contact: Kontakt
-service_cta: Probrat váš projekt
-engagements: Přijímám vybrané konzultace, projekty propojení systémů a automatizace, vývoj softwaru na míru i B2B spolupráce na vývoji softwaru. Spolupráce je možná na dálku i osobně podle domluvy.
+service_cta: Probrat váš problém
+engagements: Přijímám vybrané konzultace, projekty propojení systémů, automatizace a vývoje softwaru i B2B spolupráce na vývoji. Spolupráce je možná na dálku i osobně podle domluvy.
 home:
-  intro:
-    - Jsem nezávislý softwarový inženýr a konzultant. Pomáhám propojovat firemní systémy, zjednodušovat pracovní postupy a vytvářet spolehlivá softwarová řešení.
-    - Nejdřív se snažím porozumět skutečnému problému. Kde to dává smysl, upřednostňuji stávající nástroje a jednoduché propojení systémů. Software na míru vyvíjím tehdy, když přináší smysluplnou hodnotu.
-  assessment_cta: Více o analýze firemních systémů
-  services_title: S čím mohu pomoci
-  services_cta: Přehled všech služeb
-  articles_title: Technické články a experimenty
-  articles_intro: Reprodukovatelné experimenty, technická zkoumání a praktické poznámky. V laboratorním prostředí ověřuji chování systémů a popisuji získané podklady i jejich omezení.
-  research_topics: Věnuji se například Kafce, PostgreSQL, transakcím, konzistenci dat, idempotenci, opakování neúspěšných operací, opětovnému zpracování událostí, observabilitě a diagnostice výkonu.
+  headline: Méně ruční práce. Lepší využití vašich systémů.
+  intro: Pomáhám firmám zjednodušovat provoz, propojovat stávající software a automatizovat opakované činnosti bez zbytečného nahrazování nástrojů, které už používají.
+  primary_cta: Nabízené služby
+  secondary_cta: Probrat váš problém
+  enquiry_subject: Propojení systémů a zjednodušení práce
+  hero_note: Od pochopení problému k realizaci řešení, které dává ekonomický smysl.
+  services_title: Kde můžeme začít
+  articles_title: Články a poznatky
+  articles_intro: Články o efektivitě firem, technologických rozhodnutích a vývoji spolehlivého softwaru. Praktický pohled na podnikání i reprodukovatelné technické experimenty.
   articles_cta: Přejít na články
-  background_title: Technické zázemí
-  background: Mám přes osm let zkušeností s vývojem softwaru. Pracuji především s Javou, Spring Bootem, PostgreSQL a Apache Kafka.
-  engineering_focus: Zaměřuji se na spolehlivý tok dat, transakční hranice, souběžné zpracování a observabilitu.
-  engagements_title: Možnosti spolupráce
+  about_title: O mně
+  about_intro: Jsem nezávislý technologický konzultant a softwarový inženýr s více než osmi lety zkušeností s vývojem softwaru. Propojuji praktické potřeby firem s dobře udržovatelnými softwarovými řešeními.
+  about_cta: Více o mém zázemí a přístupu
+  contact_title: Co byste chtěli zlepšit?
   contact_cta: Co uvést v úvodní zprávě
+approach:
+  title: Ne každý problém potřebuje nový software.
+  intro: Technologie je prostředek, ne cíl. Nejdřív hledám zbytečnou práci, kterou lze odstranit, a potom možnosti lepšího využití stávajících nástrojů. Řešení má zůstat srozumitelné, udržovatelné a spolehlivé.
+  costs: Porovnávám celkové náklady — analýzu, realizaci, licence, provoz, údržbu a zaškolení — s hodnotou, kterou může změna reálně přinést.
+  technology: Pokud úlohu dostatečně vyřeší běžný software, má přednost. AI je další možný nástroj, pokud její přínos ospravedlní náklady a rizika včetně ochrany dat, spolehlivosti a nutnosti lidské kontroly.
+principles:
+  title: Tři zásady mojí práce
+  items:
+    - id: pragmatism
+      title: Pragmatismus
+      description: Nejjednodušší řešení, které skutečně postačuje.
+    - id: economics
+      title: Ekonomika
+      description: Přínos řešení musí ospravedlnit jeho celkové náklady.
+    - id: reliability
+      title: Spolehlivost
+      description: Správné, předvídatelné a dlouhodobě spolehlivé fungování.
+process:
+  title: Od pochopení problému k funkčnímu řešení
+  steps:
+    - title: Analýza
+      description: Pochopení procesu a současného stavu.
+    - title: Doporučení
+      description: Porovnání vhodných možností, přínosů a celkových nákladů.
+    - title: Realizace
+      description: Implementace dohodnutého řešení.
+    - title: Ověření
+      description: Kontrola výsledku podle dohodnutých kritérií.
+  choice: Spolupráce může skončit samotnou analýzou. Doporučené změny můžete realizovat vlastními silami nebo využít mé služby. Realizace může využít stávající nástroje nebo jejich propojení a nemusí znamenat vývoj na míru.
+scenarios:
+  title: Situace, na které se můžeme podívat
+  notice: Ilustrační situace a možné postupy, nikoli dřívější zákaznické projekty nebo slíbené výsledky. Proveditelnost závisí na dostupných systémech, datech a přístupech.
+  items:
+    - title: Oddělené záznamy o výrobě
+      problem: Výroba se sleduje v tabulkách, zásoby v jiné aplikaci a účetnictví v ERP systému.
+      approach: Možným postupem je propojení dostupných zdrojů dat a automatizace kontrol jejich shody i přípravy reportů.
+    - title: Hotová práce čeká na fakturaci
+      problem: Ve stavebnictví a servisních firmách se provedené práce a spotřebovaný materiál evidují odděleně od fakturace.
+      approach: Propojení provozních záznamů s účetnictvím může pomoci najít dokončené práce, které ještě nebyly vyfakturovány.
+    - title: Opakované přepisování objednávek a zásob
+      problem: V obchodě a distribuci zaměstnanci ručně přenášejí údaje o produktech, objednávkách a zásobách mezi aplikacemi.
+      approach: Podporované datové přenosy lze automatizovat a doplnit o kontroly chybějících nebo nesouhlasících záznamů.
+    - title: Roztříštěné informace o údržbě nemovitostí
+      problem: Úkoly údržby, nabídky, faktury a komunikace s dodavateli jsou rozptýlené mezi několik nástrojů.
+      approach: Relevantní informace lze podle možností soustředit do přehledu a doplnit pravidelné reporty i sledování údržby.
+    - title: Poptávky zmeškané při práci v terénu
+      problem: Řemeslníci a servisní technici nemohou vždy během práce přijímat telefonní hovory.
+      approach: Pomoci může strukturovaný záznam poptávek a koordinace termínů. Jednou z možností je telefonní asistent s AI, pokud vyhoví požadavkům na spolehlivost, ochranu dat a náklady.
+    - title: Ruční přepisování dokumentů
+      problem: Zaměstnanci přepisují údaje z faktur, objednávek a dodacích listů do firemních systémů.
+      approach: Získávání a kontrolu údajů může podpořit běžné zpracování dokumentů, OCR nebo AI. Nejisté údaje před přenosem ověří člověk.
+calculator:
+  title: Vyplatí se vám automatizace?
+  intro: Upravte předpoklady a porovnejte hodnotu uvolněné kapacity zaměstnanců s počáteční investicí a průběžnými náklady.
+  notice: Ilustrační předpoklady, nikoli cenová nabídka, záruka nebo výsledek zákaznického projektu.
+  no_script: Interaktivní výpočet vyžaduje JavaScript. Tento statický příklad používá níže uvedené výchozí předpoklady.
+  inputs_label: Ekonomické předpoklady
+  input_help: Použijte posuvníky nebo zadejte hodnoty přímo. Číselné zadání respektuje uvedený rozsah a krok.
+  investment_help: Zahrňte případnou analýzu, realizaci, zprovoznění, migraci a zaškolení.
+  step: Krok
+  invalid: Zadejte hodnotu v uvedeném rozsahu a kroku. Do opravy zadání zůstávají výsledky podle posledních platných předpokladů.
+  reset: Obnovit výchozí hodnoty
+  updated: Výsledky byly přepočítány.
+  reset_message: Výchozí předpoklady byly obnoveny a výsledky přepočítány.
+  results_title: Odhad ekonomického přínosu
+  months: měs.
+  hours: h / měsíc
+  no_payback: Za těchto předpokladů se investice nevrátí.
+  rounding: Zobrazené hodnoty jsou zaokrouhlené. Výpočet pracuje s nezaokrouhlenými čísly.
+  capacity_note: Uvolněná kapacita zaměstnanců není zaručená úspora peněz a automaticky nesnižuje mzdové výdaje. Odhadovaná hodnota závisí na tom, zda se čas podaří smysluplně využít nebo skutečně omezit výdaje. Výsledek závisí také na naplnění použitých předpokladů.
+  privacy: Výpočet probíhá pouze ve vašem prohlížeči. Zadané hodnoty se neodesílají, neukládají ani nesledují.
+  fields:
+    employees: Počet zapojených zaměstnanců
+    hoursPerEmployee: Měsíční hodiny ruční práce na zaměstnance
+    hourlyEmployeeCost: Celkový hodinový náklad na zaměstnance
+    reductionPercentage: Očekávané omezení ruční práce
+    initialInvestment: Celková jednorázová investice
+    monthlyOperatingCost: Dodatečné měsíční náklady na provoz a údržbu
+  units:
+    employees: ""
+    hoursPerEmployee: h / měsíc
+    reductionPercentage: "%"
+  results:
+    annualBenefit: Potenciální čistý roční opakovaný přínos
+    payback: Odhadovaná návratnost podle hodnoty kapacity
+    currentAnnual: Současná roční hodnota ruční práce
+    releasedCapacity: Uvolněná kapacita zaměstnanců
+    firstYearBenefit: Potenciální přínos v prvním roce po odečtení investice
+about:
+  technical_articles: Přejít na technické články a experimenty
 services:
-  intro: Začínám pracovním postupem a požadovaným výsledkem. Podle povahy problému může následovat analýza, propojení systémů nebo vývoj účelového nástroje. Rozsah a výstupy domlouvám před zahájením práce.
+  intro: Začínám konkrétním problémem. Mohu posoudit možnosti, propojit používaný software nebo vyvinout účelové řešení, pokud stávající nástroje nestačí. Rozsah a výstupy domlouvám před zahájením práce.
+  featured: Kde začít
 articles:
-  intro: Technické experimenty, diagnostika a praktické poznámky s důrazem na reprodukovatelnost a podložené závěry. Pokud existuje překlad, zobrazí se článek ve zvoleném jazyce.
+  intro: Praktický pohled na podnikání a technologie i technická zkoumání spolehlivého softwaru. Pokud existuje překlad, zobrazí se přednostně; články v jiném jazyce jsou jasně označené.
   other_language: "Dostupné v jazyce:"
   empty: Zatím zde nejsou žádné publikované články.
+  all: Všechny články
+  category_navigation: Kategorie článků
+  back: Zpět na všechny články
+  reading_minutes: min čtení
+article_categories:
+  business:
+    title: Podnikání a technologie
+    short: Podnikání
+    description: Praktický pohled na efektivitu firemních procesů, technologická rozhodnutí a ekonomiku softwarových řešení.
+  technical:
+    title: Technika a vývoj softwaru
+    short: Technické
+    description: Reprodukovatelné experimenty, technické analýzy a praktické poznatky z vývoje spolehlivých softwarových systémů.
+sample_report:
+  illustrative: Ilustrační ukázka — nejde o zákaznický projekt
+  view: Prohlédnout ukázkovou zprávu

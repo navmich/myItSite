@@ -1,0 +1,65 @@
+{% assign c = site.data.i18n[page.lang].calculator %}
+{% assign config = site.data.economics %}
+{% assign locale_config = config.locales[page.lang] %}
+{% assign manual_monthly = config.common.employees.default | times: config.common.hoursPerEmployee.default | times: locale_config.hourlyEmployeeCost.default %}
+{% assign current_annual = manual_monthly | times: 12 %}
+{% assign released_capacity = config.common.employees.default | times: config.common.hoursPerEmployee.default | times: config.common.reductionPercentage.default | divided_by: 100.0 %}
+{% assign gross_monthly = released_capacity | times: locale_config.hourlyEmployeeCost.default %}
+{% assign net_monthly = gross_monthly | minus: locale_config.monthlyOperatingCost.default %}
+{% assign annual_benefit = net_monthly | times: 12 %}
+{% assign first_year_benefit = annual_benefit | minus: locale_config.initialInvestment.default %}
+{% if net_monthly > 0 %}{% assign payback = locale_config.initialInvestment.default | times: 1.0 | divided_by: net_monthly %}{% endif %}
+<section class="economics-calculator" id="economics-calculator" aria-labelledby="calculator-title" data-economics-calculator data-locale="{{ locale_config.locale }}" data-currency="{{ locale_config.currency }}" data-no-payback="{{ c.no_payback | escape }}" data-months="{{ c.months | escape }}" data-hours="{{ c.hours | escape }}" data-invalid="{{ c.invalid | escape }}" data-updated="{{ c.updated | escape }}" data-reset-message="{{ c.reset_message | escape }}">
+  <h2 id="calculator-title">{{ c.title }}</h2>
+  <p>{{ c.intro }}</p>
+  <p class="section-note">{{ c.notice }}</p>
+  <div data-static-example>
+    <p>{{ c.no_script }}</p>
+    <dl class="calculator-defaults">
+      {% for field in config.fields %}
+        {% assign settings = config.common[field.id] | default: locale_config[field.id] %}
+      <div><dt>{{ c.fields[field.id] }}</dt><dd>{% include format-economic-value.html value=settings.default kind=field.kind format=locale_config %} {% unless field.kind == 'currency' %}{{ c.units[field.id] }}{% endunless %}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  <div class="calculator-body">
+    <form class="calculator-form" autocomplete="off" data-calculator-form hidden aria-label="{{ c.inputs_label }}">
+      <p class="small">{{ c.input_help }}</p>
+      {% for field in config.fields %}
+        {% assign settings = config.common[field.id] | default: locale_config[field.id] %}
+      <div class="calculator-field" data-field="{{ field.id }}" data-kind="{{ field.kind }}">
+        <div class="calculator-field-heading">
+          <label id="calc-{{ field.id }}-label" for="calc-{{ field.id }}-number">{{ c.fields[field.id] }}</label>
+          <div class="number-with-unit"><input id="calc-{{ field.id }}-number" type="number" min="{{ settings.min }}" max="{{ settings.max }}" step="{{ settings.step }}" value="{{ settings.default }}" required aria-describedby="calc-{{ field.id }}-help calc-{{ field.id }}-error" data-number><span class="input-unit">{% if field.kind == 'currency' %}{{ locale_config.currency }}{% else %}{{ c.units[field.id] }}{% endif %}</span></div>
+        </div>
+        <input id="calc-{{ field.id }}-range" type="range" min="{{ settings.min }}" max="{{ settings.max }}" step="{{ settings.step }}" value="{{ settings.default }}" aria-labelledby="calc-{{ field.id }}-label" aria-describedby="calc-{{ field.id }}-help" data-range>
+        <p class="field-help" id="calc-{{ field.id }}-help">{% include format-economic-value.html value=settings.min format=locale_config %}–{% include format-economic-value.html value=settings.max format=locale_config %} · {{ c.step }} {{ settings.step }}{% if field.id == 'initialInvestment' %}. {{ c.investment_help }}{% endif %}</p>
+        <p class="field-error" id="calc-{{ field.id }}-error" data-error hidden>{{ c.invalid }}</p>
+      </div>
+      {% endfor %}
+      <button class="button button-secondary" type="button" data-calculator-reset>{{ c.reset }}</button>
+    </form>
+    <section class="calculator-results-section" aria-labelledby="calculator-results-title">
+      <h3 id="calculator-results-title">{{ c.results_title }}</h3>
+      <dl class="calculator-results">
+        {% for result in config.results %}
+          {% case result.id %}
+            {% when 'currentAnnual' %}{% assign result_value = current_annual %}
+            {% when 'releasedCapacity' %}{% assign result_value = released_capacity %}
+            {% when 'annualBenefit' %}{% assign result_value = annual_benefit %}
+            {% when 'payback' %}{% assign result_value = payback %}
+            {% when 'firstYearBenefit' %}{% assign result_value = first_year_benefit %}
+          {% endcase %}
+        <div class="calculator-result{% if result.prominent %} result-prominent{% endif %}" data-result-card="{{ result.id }}"{% if result.id == 'annualBenefit' or result.id == 'firstYearBenefit' %} data-outcome="{% if result_value > 0 %}positive{% else %}nonpositive{% endif %}"{% elsif result.id == 'payback' %} data-outcome="{% if net_monthly > 0 %}positive{% else %}nonpositive{% endif %}"{% endif %}>
+          <dt>{{ c.results[result.id] }}</dt>
+          <dd data-result="{{ result.id }}">{% if result.id == 'payback' %}{% if net_monthly > 0 %}{% include format-economic-value.html value=result_value precision=1 format=locale_config %} {{ c.months }}{% else %}{{ c.no_payback }}{% endif %}{% else %}{% include format-economic-value.html value=result_value kind=result.kind format=locale_config %}{% if result.kind == 'hours' %} {{ c.hours }}{% endif %}{% endif %}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+  </div>
+  <p class="small">{{ c.rounding }}</p>
+  <p>{{ c.capacity_note }}</p>
+  <p class="small">{{ c.privacy }}</p>
+  <p class="sr-only" role="status" aria-atomic="true" data-calculator-status></p>
+</section>

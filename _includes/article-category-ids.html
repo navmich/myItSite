@@ -1,0 +1,6 @@
+{%- assign categories = site.data.article_categories | sort: 'order' -%}
+{%- for category in categories -%}
+  {%- capture category_count -%}{%- include article-count.html category=category.id -%}{%- endcapture -%}
+  {%- assign category_count = category_count | plus: 0 -%}
+  {%- if category_count > 0 -%}{{ category.id }}|{%- endif -%}
+{%- endfor -%}

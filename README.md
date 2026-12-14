@@ -21,6 +21,14 @@ docker compose down
 
 `docker compose down` cache gemů ponechá; `down -v` ji smaže a příště vyvolá novou instalaci. Po změně konfigurace restartuji službu (`docker compose restart jekyll`), po změně Compose ji znovu vytvořím (`docker compose up --force-recreate`). Verze image `ruby:3.3-slim` a gemů nejsou připnuté na přesnou verzi; lokální prostředí proto nemusí přesně odpovídat hostingu.
 
+Produkční build pro kontrolu canonical a `hreflang`:
+
+```sh
+docker compose run --rm --no-deps -e JEKYLL_ENV=production jekyll jekyll build --config _config.yaml
+```
+
+Produkční URL musí začínat `https://michalnavratil.com`. Lokální `jekyll serve` záměrně používá adresu vývojového serveru; nejedná se o nastavení pro publikaci.
+
 Alternativně v prostředí, kde už mám Jekyll s Kramdownem (GFM) a Rouge:
 
 ```sh
@@ -42,7 +50,11 @@ Samotné otevření zdrojového HTML v prohlížeči nestačí: Liquid a Markdow
 | Služby | `_services/en/`, `_services/cs/` |
 | Články | `_articles/en/`, `_articles/cs/` |
 | Vstupní stránky přehledů článků | `articles/index.html`, `cs/articles/index.html` |
+| Kategorie článků a jejich pořadí | `_data/article_categories.yml`; popisky v jazykových slovnících |
 | Kontakt | `_contact/en/index.md`, `_contact/cs/index.md` |
+| O mně | `_about/en/index.md`, `_about/cs/index.md` |
+| Výchozí hodnoty, rozsahy a měny kalkulačky | `_data/economics.yml` |
+| Komponent a přepočet kalkulačky | `_includes/economics-calculator.html`, `assets/js/economics-calculator.js` |
 | Sdílené HTML | `_layouts/`, `_includes/` |
 | Vzhled včetně kódu a tabulek | `assets/css/site.css` |
 | Nepublikovaný archiv | `_archive/` |
@@ -55,6 +67,7 @@ Vytvořím `_articles/en/nazev-clanku.md` s front matter:
 ---
 lang: en
 translation_key: nazev-clanku
+category: technical
 title: "Article title"
 subtitle: "Optional short subtitle"
 description: "Short description for search engines."
@@ -65,6 +78,8 @@ published: true
 ```
 
 Pod něj píšu Markdown. Layout `article` a sekce navigace se dědí z konfigurace. Seznam se aktualizuje automaticky z kolekce a řadí se od nejnovějšího data. Existující URL článků neměním. Ukázky kódu ohraničuji trojitými backticky a uvedu jazyk (`java`, `sql`, `bash` apod.). Výsledky, verze a omezení experimentu uvádím podle skutečných podkladů.
+
+Povinná metadata jsou `lang`, `translation_key`, `category`, `title`, `description`, `date`, `permalink` a pro zveřejnění `published: true`. `subtitle` je volitelný. Případné `reading_minutes` zadávám jen jako spolehlivě určené kladné celé číslo; délka čtení se neodhaduje automaticky.
 
 Článek je výchozím nastavením neveřejný. Zveřejním ho přes `published: true`; `published: false` zabrání vytvoření jeho HTML i zařazení do přehledů a jazykových odkazů. Nastavení platí pro každý jazykový soubor samostatně.
 
@@ -84,11 +99,42 @@ Vytvořím samostatný Markdown `_articles/cs/nazev-clanku.md`. Zachovám stejn�
 
 Na detailu článku přepnutí jazyka otevře přímo jeho publikovaný překlad. Pokud překlad chybí nebo má `published: false`, přepínač odkáže s vysvětlením na seznam článků v cílovém jazyce a nevytvoří pro něj `hreflang`. Seznam upřednostní publikovaný překlad, jinak zobrazí dostupný originál s označením jazyka. Do `articles/` a `cs/articles/` nové Markdown články neukládám; zůstávají tam jen vstupní soubory přehledů.
 
+### Kategorie a přehledy
+
+- `category: business` – **Podnikání a technologie** / **Business & Technology**. Praktické články pro majitele a vedení firem; nejsou povinné ukázky kódu ani benchmarky.
+- `category: technical` – **Technika a vývoj softwaru** / **Engineering & Technical Research**. Technické analýzy a experimenty s důrazem na důkazy a reprodukovatelnost. Je to také výchozí kategorie pro starší články bez tohoto pole.
+
+Nový obchodní článek publikuji stejným postupem jako technický, jen zvolím `business` a odpovídající jazyk a styl. Překlady stejného článku musí mít **stejnou kategorii i `translation_key`**. Datum se řadí podle vybrané jazykové varianty; překlady se v jednom přehledu neopakují.
+
+Hlavní přehledy zůstávají `/articles/` a `/cs/articles/`. Samostatné kategorie mají URL `/articles/business/`, `/articles/technical/` a stejné cesty s prefixem `/cs`. Jakmile existuje alespoň jeden publikovaný článek, přepínač zobrazí všechny kategorie s počty. Neprázdné kategorie jsou běžné odkazy, prázdné jen tlumené neklikatelné popisky s nulou. Bez článků je celý přepínač skrytý.
+
+Prázdné obsahové sekce kategorií se nevytvářejí. Koncepty ani překlady navíc nezvyšují počty: sdílený include `article-count.html` počítá publikované skupiny podle `translation_key`, stejně jako přehled vybírá jednu variantu z každé skupiny. Současný fallback umožňuje zobrazit článek v jiném jazyce s označením, takže i jediný publikovaný český článek zpřístupní svou kategorii v anglickém přehledu. Prázdné kategoriové stránky Jekyll vytvoří, ale mají `noindex`, žádné `hreflang`, odkaz zpět a případně navigaci dostupných kategorií. Je to záměrné řešení bez generátorů a pluginů.
+
+Další kategorii přidám takto: doplním `id` a `order` do `_data/article_categories.yml`, do obou slovníků přidám `article_categories.<id>` s `title`, `short` a `description` a zkopíruji malý vstupní soubor existující kategorie pro každý jazyk. Změním `article_category`, `translation_key`, metadata a `permalink`, potom novou kategorii přiřadím článkům. Sdílené šablony se nemění.
+
 ## Kontakt
 
 Obě varianty jsou v kolekci `_contact/`: `_contact/en/index.md` a `_contact/cs/index.md`. Upravím příslušný Markdown; ponechám `translation_key: contact`, správné `lang`, přeložený název a popis a `permalink: /contact/` nebo `/cs/contact/`. Layout `page` a sekce `contact` se dědí z konfigurace.
 
 Stejně jako u článků a služeb je pro zveřejnění potřeba `published: true`. `published: false` vypne danou variantu včetně odkazu v navigaci a na úvodu. Přepínač propojuje publikované varianty; chybějící překlad kontaktu má označený odkaz na úvod v cílovém jazyce. E-mail v patičce a na úvodu se nastavuje samostatně přes `email` v `_config.yaml`.
+
+## O mně a profesní principy
+
+Stránky `/about/` a `/cs/about/` vznikají z `_about/en/index.md` a `_about/cs/index.md`. Mají `translation_key: about`, vlastní jazyk, metadata, permalink a `published: true`; layout i sekce se dědí. Podrobný technologický přehled upravuji zde, na úvodu zůstává krátké představení. Odkaz na technickou kategorii se zobrazí jen při dostupném obsahu, jinak vede na hlavní přehled článků.
+
+Texty tří pilířů jsou pod `principles` ve slovnících, SVG v `_includes/principle-icon.html`. Ikony jsou dekorativní pro čtečky; význam sdělují přilehlé nadpisy a text.
+
+## Ekonomická kalkulačka
+
+Je pouze na úvodu s kotvou `#economics-calculator`; odkazuje na ni i analýza systémů. Používá jeden společný include a samostatný vanilla JavaScript, který se načítá jen na stránkách s `economics_calculator: true`. Žádný vstup se neodesílá ani neukládá.
+
+Rozsahy, kroky a výchozí hodnoty jsou v `_data/economics.yml`. Společné jsou počty, hodiny a procenta; `locales.en` má EUR a `locales.cs` CZK. Jde o nezávislé modelové předpoklady, nikoli kurzové přepočty. Texty patří do `calculator` ve slovnících.
+
+Výpočet násobí počet zaměstnanců, jejich měsíční ruční práci a hodinový náklad. Očekávané procento omezení určuje uvolněnou kapacitu a její hrubou hodnotu. Po odečtení měsíčního provozu vznikne čistý měsíční přínos. Roční přínos je jeho dvanáctinásobek; první rok navíc odečte počáteční investici. Návratnost je investice / čistý měsíční přínos pouze při kladném přínosu, jinak se zobrazí vysvětlení.
+
+Bez JavaScriptu zůstává výpočet výchozích předpokladů v Liquid a čitelné výsledky; ovládací prvky jsou skryté. Formátování statického příkladu zajišťuje `format-economic-value.html`, interaktivní varianta používá `Intl.NumberFormat`. Při změně vzorců ověřím shodu obou variant. Číselné vstupy respektují rozsah i krok; během neplatného zadání zůstávají poslední platné výsledky, po dokončení se hodnota upraví do povoleného rozsahu a kroku. Reset obnoví výchozí předpoklady.
+
+Před dokončením změny ověřím v obou jazycích výchozí hodnoty, vlastní vstupy, nulovou práci, nulové omezení, nulovou investici, provozní náklady vyšší než přínos, roční přepočty, návratnost, reset, klávesnici a režim bez JavaScriptu. Uvolněnou kapacitu nikdy nepopisuji jako automatickou úsporu mezd.
 
 ## Přidání nebo vypnutí služby
 
@@ -103,12 +149,30 @@ Layout `service` i sekce navigace se dědí z konfigurace. Úvod i přehled slu�
 
 Službu vypnu nastavením `published: false` v **obou variantách** nebo přesunem do `_archive/`. Pouhé odstranění odkazu či `featured: false` stránku nezneveřejní. Pole `status` se nepoužívá; rozhoduje nativní `published`.
 
+### Ukázková zpráva z analýzy
+
+Dokud není skutečný report dodaný, nezobrazuje se žádná sekce ani odkaz. PDF pak uložím například do `assets/documents/assessment/sample-report-cs.pdf` a v příslušné službě nastavím:
+
+```yaml
+sample_report:
+  published: true
+  lang: cs
+  file: /assets/documents/assessment/sample-report-cs.pdf
+  title: "Ukázka zprávy z analýzy"
+  description: "Stručný popis skutečně dodané ilustrační zprávy."
+  # cover: /assets/documents/assessment/sample-report-cs.png
+```
+
+Anglická služba má vlastní metadata a anglický soubor. Include `sample-report.html` je za výstupy analýzy; zobrazí se jen při `published: true`, shodném jazyce a existujícím souboru. Titulní obrázek je volitelný a také se kontroluje jeho existence. Označení ilustračního vzoru je společné a přeložené.
+
+Veřejné `assets/` se kopírují do buildu samostatně: vypnutí metadat skryje prezentaci, nikoli samotné PDF. Neveřejné nebo stažené reporty proto přesunu i se soubory do `_archive/`. Ukázka nesmí obsahovat zákaznická data ani předstírat skutečný zákaznický projekt.
+
 ## Další jazyk
 
 1. Přidám `code`, `label`, `name` a `prefix` do `_data/languages.yml`.
 2. Doplním celý slovník `_data/i18n/<code>.yml` podle existujícího.
-3. Vytvořím vstupní soubory úvodu a přehledů služeb a článků pod novým prefixem podle `cs/`. Nastavím správné `lang`, `permalink`, `section` a stejné `translation_key` jako u ekvivalentů.
-4. Přidám překlady kontaktu do `_contact/<code>/index.md` a všech aktivních služeb do `_services/<code>/`, včetně `published: true`. Články v `_articles/<code>/` překládám jen podle potřeby.
+3. Vytvořím vstupní soubory úvodu a přehledů služeb a článků včetně kategorií pod novým prefixem podle `cs/`. Nastavím správné `lang`, `permalink`, `section` a stejné `translation_key` jako u ekvivalentů.
+4. Přidám překlady kontaktu do `_contact/<code>/index.md`, stránky O mně do `_about/<code>/index.md` a všech aktivních služeb do `_services/<code>/`, včetně `published: true`. Doplním také formátování a předpoklady kalkulačky v `_data/economics.yml`. Články v `_articles/<code>/` překládám jen podle potřeby.
 5. Ověřím navigaci, přepínač, fallbacky a SEO po buildu. Sdílené šablony se běžně nemění.
 
 ## Rozepsaný a archivovaný obsah

@@ -1,11 +1,15 @@
 {% assign public_services = site.services | where: 'published', true %}
 {% assign public_articles = site.articles | where: 'published', true %}
 {% assign public_contacts = site.contact | where: 'published', true %}
-{% assign candidates = site.pages | concat: public_services | concat: public_articles | concat: public_contacts %}
+{% assign public_about = site.about | where: 'published', true %}
+{% assign candidates = site.pages | concat: public_services | concat: public_articles | concat: public_contacts | concat: public_about %}
+{% capture category_ids %}{% include article-category-ids.html %}{% endcapture %}
+{% assign active_categories = category_ids | split: '|' %}
 <nav aria-label="{{ t.language_label }}">
   <ul class="languages">
     {% for language in site.data.languages %}
       {% assign equivalent = candidates | where: 'translation_key', page.translation_key | where: 'lang', language.code | first %}
+      {% if equivalent.article_category %}{% unless active_categories contains equivalent.article_category %}{% assign equivalent = nil %}{% endunless %}{% endif %}
       {% if equivalent %}
     <li><a href="{{ equivalent.url | relative_url }}" lang="{{ language.code }}" hreflang="{{ language.code }}"{% if language.code == page.lang %} aria-current="page"{% endif %}>{{ language.label }}</a></li>
       {% else %}

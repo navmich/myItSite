@@ -27,4 +27,4 @@ Dohodneme si tok dat, zdroj rozhodujících údajů, očekávané objemy, přís
 
 Cílem je řešení zapojit do stávající infrastruktury, zachovat jeho srozumitelnost a zdokumentovat provoz. Rozsah a cenu realizace i případné následné údržby domlouváme samostatně.
 
-Pokud zatím není jasné zadání nebo vhodný postup, prvním krokem může být [analýza firemních systémů a možností jejich propojení]({% link _services/cs/integration-assessment.md %}).
+Pokud zatím není jasné zadání nebo vhodný postup, prvním krokem může být [analýza firemních systémů]({% link _services/cs/integration-assessment.md %}).
