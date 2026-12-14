@@ -1,0 +1,35 @@
+identity: Independent Software Engineer & Integration Consultant
+tagline: Business systems integration · Process automation · Backend reliability
+skip_link: Skip to content
+navigation_label: Main navigation
+language_label: Language
+translation_fallback: translation unavailable; go to
+nav:
+  home: Home
+  services: Services
+  articles: Articles
+  contact: Contact
+service_cta: Discuss your project
+engagements: Available for selected consulting, integration and automation projects, custom software development and B2B software engineering engagements. Remote collaboration and on-site engagements by arrangement.
+home:
+  intro:
+    - I am an independent software engineer and integration consultant focused on connecting business systems, simplifying workflows and building reliable software solutions.
+    - My approach starts with understanding the actual problem. I prefer existing tools and straightforward integrations wherever possible, and develop custom software only when it creates meaningful value.
+  assessment_cta: Explore the assessment
+  services_title: How I can help
+  services_cta: View all services
+  articles_title: Technical Articles & Research
+  articles_intro: Reproducible technical experiments, investigations and engineering write-ups. I use laboratory work to explore system behaviour and document the evidence and its limits.
+  research_topics: Topics of interest include Kafka, PostgreSQL, transactions, data consistency, idempotency, retries, event replay, observability and performance diagnostics.
+  articles_cta: Read the articles
+  background_title: Engineering background
+  background: I have over eight years of software development experience. My main stack is Java, Spring Boot, PostgreSQL and Apache Kafka.
+  engineering_focus: My technical focus includes reliable data flows, transaction boundaries, concurrency and observability.
+  engagements_title: Professional engagements
+  contact_cta: What to include in an enquiry
+services:
+  intro: I start with the workflow and the desired outcome. Depending on the problem, the next step may be an assessment, an integration or a focused software solution. Scope and deliverables are agreed before work begins.
+articles:
+  intro: Technical experiments, diagnostics and engineering write-ups with a focus on reproducibility and evidence. Articles are shown in your selected language where a translation exists.
+  other_language: "Available in:"
+  empty: No articles published yet.

@@ -1,0 +1,22 @@
+{% assign public_services = site.services | where: 'published', true %}
+{% assign public_articles = site.articles | where: 'published', true %}
+{% assign public_contacts = site.contact | where: 'published', true %}
+{% assign candidates = site.pages | concat: public_services | concat: public_articles | concat: public_contacts %}
+<nav aria-label="{{ t.language_label }}">
+  <ul class="languages">
+    {% for language in site.data.languages %}
+      {% assign equivalent = candidates | where: 'translation_key', page.translation_key | where: 'lang', language.code | first %}
+      {% if equivalent %}
+    <li><a href="{{ equivalent.url | relative_url }}" lang="{{ language.code }}" hreflang="{{ language.code }}"{% if language.code == page.lang %} aria-current="page"{% endif %}>{{ language.label }}</a></li>
+      {% else %}
+        {% assign fallback_key = page.section | default: 'home' %}
+        {% assign fallback = candidates | where: 'translation_key', fallback_key | where: 'lang', language.code | first %}
+        {% unless fallback %}{% assign fallback = candidates | where: 'translation_key', 'home' | where: 'lang', language.code | first %}{% endunless %}
+        {% if fallback %}
+          {% assign target_t = site.data.i18n[language.code] %}
+    <li><a href="{{ fallback.url | relative_url }}" lang="{{ language.code }}" hreflang="{{ language.code }}">{{ language.label }} <span class="small">({{ target_t.translation_fallback }}: {{ target_t.nav[fallback.translation_key] }})</span></a></li>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>

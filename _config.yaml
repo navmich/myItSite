@@ -1,5 +1,57 @@
+title: Michal Navratil
+url: https://michalnavratil.com
+baseurl: ""
+email: michal@michalnavratil.com
+default_lang: en
+
 markdown: kramdown
 highlighter: rouge
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+
+collections:
+  articles:
+    output: true
+  contact:
+    output: true
+  services:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en
+      layout: page
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      section: articles
+      published: false
+  - scope:
+      path: ""
+      type: contact
+    values:
+      layout: page
+      section: contact
+      published: false
+  - scope:
+      path: ""
+      type: services
+    values:
+      layout: service
+      section: services
+      published: false
+
+exclude:
+  - AGENTS.md
+  - README.md
+  - ARCHITECTURE.md
+  - _archive
+  - docker-compose.yaml
+  - .idea
+  - "*.iml"
+  - .DS_Store

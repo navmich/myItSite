@@ -1,0 +1,35 @@
+identity: Nezávislý softwarový inženýr a konzultant pro integraci systémů
+tagline: Propojení firemních systémů · Automatizace procesů · Spolehlivost backendu
+skip_link: Přejít na obsah
+navigation_label: Hlavní navigace
+language_label: Jazyk
+translation_fallback: překlad není k dispozici; přejít na
+nav:
+  home: Úvod
+  services: Služby
+  articles: Články
+  contact: Kontakt
+service_cta: Probrat váš projekt
+engagements: Přijímám vybrané konzultace, projekty propojení systémů a automatizace, vývoj softwaru na míru i B2B spolupráce na vývoji softwaru. Spolupráce je možná na dálku i osobně podle domluvy.
+home:
+  intro:
+    - Jsem nezávislý softwarový inženýr a konzultant. Pomáhám propojovat firemní systémy, zjednodušovat pracovní postupy a vytvářet spolehlivá softwarová řešení.
+    - Nejdřív se snažím porozumět skutečnému problému. Kde to dává smysl, upřednostňuji stávající nástroje a jednoduché propojení systémů. Software na míru vyvíjím tehdy, když přináší smysluplnou hodnotu.
+  assessment_cta: Více o analýze firemních systémů
+  services_title: S čím mohu pomoci
+  services_cta: Přehled všech služeb
+  articles_title: Technické články a experimenty
+  articles_intro: Reprodukovatelné experimenty, technická zkoumání a praktické poznámky. V laboratorním prostředí ověřuji chování systémů a popisuji získané podklady i jejich omezení.
+  research_topics: Věnuji se například Kafce, PostgreSQL, transakcím, konzistenci dat, idempotenci, opakování neúspěšných operací, opětovnému zpracování událostí, observabilitě a diagnostice výkonu.
+  articles_cta: Přejít na články
+  background_title: Technické zázemí
+  background: Mám přes osm let zkušeností s vývojem softwaru. Pracuji především s Javou, Spring Bootem, PostgreSQL a Apache Kafka.
+  engineering_focus: Zaměřuji se na spolehlivý tok dat, transakční hranice, souběžné zpracování a observabilitu.
+  engagements_title: Možnosti spolupráce
+  contact_cta: Co uvést v úvodní zprávě
+services:
+  intro: Začínám pracovním postupem a požadovaným výsledkem. Podle povahy problému může následovat analýza, propojení systémů nebo vývoj účelového nástroje. Rozsah a výstupy domlouvám před zahájením práce.
+articles:
+  intro: Technické experimenty, diagnostika a praktické poznámky s důrazem na reprodukovatelnost a podložené závěry. Pokud existuje překlad, zobrazí se článek ve zvoleném jazyce.
+  other_language: "Dostupné v jazyce:"
+  empty: Zatím zde nejsou žádné publikované články.

@@ -1,0 +1,8 @@
+- code: en
+  label: EN
+  name: English
+  prefix: ""
+- code: cs
+  label: CS
+  name: Čeština
+  prefix: /cs

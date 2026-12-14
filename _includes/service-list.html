@@ -1,0 +1,10 @@
+{% assign services = site.services | where: 'published', true | where: 'lang', page.lang | sort: 'order' %}
+{% assign service_heading = include.heading | default: 'h3' %}
+<ul class="service-list">
+  {% for service in services %}
+  <li>
+    <{{ service_heading }}><a href="{{ service.url | relative_url }}">{{ service.title | escape }}</a></{{ service_heading }}>
+    <p>{{ service.summary | escape }}</p>
+  </li>
+  {% endfor %}
+</ul>

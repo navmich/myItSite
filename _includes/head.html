@@ -1,0 +1,20 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title | escape }} — {{ site.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% assign public_services = site.services | where: 'published', true %}
+{% assign public_articles = site.articles | where: 'published', true %}
+{% assign public_contacts = site.contact | where: 'published', true %}
+{% assign equivalents = site.pages | concat: public_services | concat: public_articles | concat: public_contacts | where: 'translation_key', page.translation_key %}
+{% for language in site.data.languages %}
+  {% assign equivalent = equivalents | where: 'lang', language.code | first %}
+  {% if equivalent %}
+<link rel="alternate" hreflang="{{ language.code }}" href="{{ equivalent.url | absolute_url }}">
+  {% endif %}
+{% endfor %}
+{% assign default_page = equivalents | where: 'lang', site.default_lang | first %}
+{% if default_page %}<link rel="alternate" hreflang="x-default" href="{{ default_page.url | absolute_url }}">{% endif %}
+<link rel="icon" href="{{ '/flavicon_MN.png' | relative_url }}" type="image/png">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

@@ -1,0 +1,7 @@
+---
+layout: page
+---
+{% assign t = site.data.i18n[page.lang] %}
+<p>{{ t.services.intro }}</p>
+{% include service-list.html heading='h2' %}
+{{ content }}

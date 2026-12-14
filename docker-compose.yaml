@@ -1,0 +1,34 @@
+services:
+  jekyll:
+    image: ruby:3.3-slim
+    init: true
+    working_dir: /site
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:35729:35729"
+    volumes:
+      - .:/site
+      - bundle_cache:/usr/local/bundle
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        if ! ruby -e 'require "jekyll"; require "webrick"' >/dev/null 2>&1; then
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends build-essential
+          gem install -N github-pages webrick
+        fi
+        exec "$$@"
+      - --
+    command:
+      - jekyll
+      - serve
+      - --config
+      - _config.yaml
+      - --host
+      - 0.0.0.0
+      - --livereload
+      - --force_polling
+
+volumes:
+  bundle_cache:

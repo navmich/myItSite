@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{% assign t = site.data.i18n[page.lang] %}
+{% assign language = site.data.languages | where: 'code', page.lang | first %}
+<section class="introduction" aria-labelledby="intro-title">
+  <img src="{{ '/michal_photo.jpg' | relative_url }}" alt="Michal Navratil" class="avatar" width="160" height="160">
+  <h1 id="intro-title">Michal Navratil</h1>
+  <p class="subtitle">{{ t.identity }}</p>
+  <p class="tagline">{{ t.tagline }}</p>
+  {% for paragraph in t.home.intro %}<p>{{ paragraph }}</p>{% endfor %}
+</section>
+{% assign featured = site.services | where: 'published', true | where: 'lang', page.lang | where: 'featured', true | sort: 'order' %}
+{% for service in featured %}
+<section class="callout" aria-labelledby="featured-{{ forloop.index }}">
+  <h2 id="featured-{{ forloop.index }}">{{ service.title | escape }}</h2>
+  <p>{{ service.summary | escape }}</p>
+  <a class="button" href="{{ service.url | relative_url }}">{{ t.home.assessment_cta }}</a>
+</section>
+{% endfor %}
+<section aria-labelledby="services-title">
+  <h2 id="services-title">{{ t.home.services_title }}</h2>
+  {% include service-list.html %}
+  <p><a href="{{ language.prefix | append: '/services/' | relative_url }}">{{ t.home.services_cta }} →</a></p>
+</section>
+<section aria-labelledby="articles-title">
+  <h2 id="articles-title">{{ t.home.articles_title }}</h2>
+  <p>{{ t.home.articles_intro }}</p>
+  <p>{{ t.home.research_topics }}</p>
+  <p><a href="{{ language.prefix | append: '/articles/' | relative_url }}">{{ t.home.articles_cta }} →</a></p>
+</section>
+<section aria-labelledby="background-title">
+  <h2 id="background-title">{{ t.home.background_title }}</h2>
+  <p>{{ t.home.background }}</p>
+  <p>Java · Spring Boot · PostgreSQL · SQL · Apache Kafka · REST APIs · Hibernate · Docker · Linux · Git</p>
+  <p>{{ t.home.engineering_focus }}</p>
+</section>
+<section aria-labelledby="engagements-title">
+  <h2 id="engagements-title">{{ t.home.engagements_title }}</h2>
+  <p>{{ t.engagements }}</p>
+</section>
+<section aria-labelledby="contact-title">
+  <h2 id="contact-title">{{ t.nav.contact }}</h2>
+  <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  {% assign contact_page = site.contact | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', 'contact' | first %}
+  {% if contact_page %}<p><a href="{{ contact_page.url | relative_url }}">{{ t.home.contact_cta }} →</a></p>{% endif %}
+</section>
+{{ content }}

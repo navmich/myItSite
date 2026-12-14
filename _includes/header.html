@@ -1,0 +1,17 @@
+{% assign current_language = site.data.languages | where: 'code', page.lang | first %}
+{% assign public_contacts = site.contact | where: 'published', true %}
+{% assign navigation_pages = site.pages | concat: public_contacts %}
+<header class="site-header">
+  <a class="site-name" href="{{ current_language.prefix | append: '/' | relative_url }}">Michal Navratil</a>
+  <nav aria-label="{{ t.navigation_label }}">
+    <ul class="navigation">
+      {% for item in site.data.navigation %}
+        {% assign target = navigation_pages | where: 'translation_key', item.key | where: 'lang', page.lang | first %}
+        {% if target %}
+      <li><a href="{{ target.url | relative_url }}"{% if page.section == item.key %} aria-current="{% if page.translation_key == item.key %}page{% else %}true{% endif %}"{% endif %}>{{ t.nav[item.key] }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+  {% include language-switcher.html %}
+</header>

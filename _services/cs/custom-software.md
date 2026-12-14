@@ -1,0 +1,29 @@
+---
+lang: cs
+translation_key: custom-software
+title: Vývoj softwaru na míru
+description: Účelová softwarová řešení pro jasně vymezené potřeby firmy, pokud nestačí existující produkty nebo jejich propojení.
+summary: Vývoj účelových interních nástrojů, backendových služeb a aplikací tam, kde nestačí existující produkty nebo jejich propojení.
+permalink: /cs/services/custom-software/
+published: true
+order: 30
+enquiry_subject: Vývoj softwaru na míru – poptávka
+---
+
+Vyvíjím účelová softwarová řešení, pokud danou potřebu nedokáže pokrýt vhodný existující produkt nebo jednoduché propojení aplikací. Výchozím bodem je jasně popsaný problém a zvládnutelný rozsah.
+
+## Možný rozsah
+
+- Malé interní firemní aplikace a specializované provozní nástroje.
+- Aplikace pro sběr a zpracování dat.
+- Účelové přehledy a nástroje pro reporting.
+- Backendové služby a API.
+- Automatizace konkrétního pracovního postupu.
+
+## Jak k vývoji přistupuji
+
+Před realizací si vymezíme požadavky, omezení a podmínky převzetí. Upřednostňuji nezbytné minimum složitosti, udržovatelný kód, integritu dat a spolehlivý provoz. Součástí je dokumentace přiměřená řešení.
+
+Způsob předání, odpovědnost za nasazení, ověření a případná další údržba jsou součástí dohody o rozsahu. Větší požadavek může být potřeba zúžit nebo rozdělit na samostatně užitečné kroky.
+
+Pokud stačí existující nástroj nebo propojení systémů, doporučím tuto možnost. S posouzením, zda má vývoj na míru smysl, může pomoci [analýza firemních systémů a možností jejich propojení]({% link _services/cs/integration-assessment.md %}).

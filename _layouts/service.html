@@ -1,0 +1,6 @@
+---
+layout: page
+---
+{% assign t = site.data.i18n[page.lang] %}
+{{ content }}
+<p class="callout"><a class="button" href="mailto:{{ site.email }}?subject={{ page.enquiry_subject | url_encode | replace: '+', '%20' }}">{{ page.cta | default: t.service_cta }}</a></p>
