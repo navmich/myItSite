@@ -22,6 +22,7 @@ Firemní systémy jsou zastřešující oblast, nikoli další placená analýza
 
 {% include service-list.html parent='business-systems' %}
 
+
 **Analýza firemních systémů** je samostatná placená konzultační služba s písemnou zprávou. Porovnává varianty i jejich ekonomické opodstatnění. Doporučení můžete realizovat sami, s jiným dodavatelem nebo si vyžádat samostatný návrh realizace.
 
 **Integraci a automatizaci** lze objednat rovnou, pokud je požadavek dostatečně vymezený. Placená analýza není podmínkou. Rozsah a cenu analýzy, realizace i případné následné údržby domlouváme zvlášť.

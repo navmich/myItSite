@@ -1,0 +1,31 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  {% assign feed_text = site.data.i18n[site.default_lang] %}
+  <title>{{ site.title | append: ' — ' | append: feed_text.home.articles_title | xml_escape }}</title>
+  <subtitle>{{ feed_text.articles.rss_description | xml_escape }}</subtitle>
+  <id>{{ '/feed.xml' | absolute_url | xml_escape }}</id>
+  <link rel="self" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url | xml_escape }}"/>
+  <link rel="alternate" type="text/html" href="{{ '/articles/' | absolute_url | xml_escape }}"/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.title | xml_escape }}</name></author>
+  {% assign feed_articles = site.articles | where: 'published', true | sort: 'date' | reverse %}
+  {% for article in feed_articles %}
+    {% assign article_text = site.data.i18n[article.lang] %}
+    {% assign article_url = article.url | absolute_url %}
+  <entry xml:lang="{{ article.lang | xml_escape }}">
+    <title type="text">{{ article.title | xml_escape }}</title>
+    <id>{{ article_url | xml_escape }}</id>
+    <link rel="alternate" type="text/html" hreflang="{{ article.lang | xml_escape }}" href="{{ article_url | xml_escape }}"/>
+    <published>{{ article.date | date_to_xmlschema }}</published>
+    <updated>{{ article.last_modified_at | default: article.date | date_to_xmlschema }}</updated>
+    <category term="{{ article.category | xml_escape }}" label="{{ article_text.article_categories[article.category].title | xml_escape }}"/>
+    <summary type="text">{{ article.description | xml_escape }}</summary>
+    <content type="html" xml:base="{{ article_url | xml_escape }}">{{ article.content | xml_escape }}</content>
+  </entry>
+  {% endfor %}
+</feed>

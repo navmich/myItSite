@@ -131,6 +131,8 @@ articles:
   back: Zpět na všechny články
   reading_minutes: min čtení
   related_services: Související služby
+  rss_link: Odebírat přes RSS
+  rss_description: Všechny publikované články ze všech kategorií a v dostupných jazycích.
 article_categories:
   business:
     title: Podnikání a technologie

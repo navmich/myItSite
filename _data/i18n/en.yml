@@ -131,6 +131,8 @@ articles:
   back: Back to all articles
   reading_minutes: min read
   related_services: Related services
+  rss_link: Subscribe via RSS
+  rss_description: All published articles, in all categories and available languages.
 article_categories:
   business:
     title: Business & Technology

@@ -31,4 +31,5 @@ layout: default
   {% endfor %}
   {% if active_categories.size == 0 %}<p>{{ t.articles.empty }}</p>{% endif %}
 {% endif %}
+<p class="small"><a href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">{{ t.articles.rss_link }}</a> — {{ t.articles.rss_description }}</p>
 {{ content }}

@@ -22,6 +22,7 @@ Business Systems is the service area, not an additional paid assessment. There a
 
 {% include service-list.html parent='business-systems' %}
 
+
 The **Business Systems Assessment** is a standalone paid consulting service with a written report. It compares options and their economic justification. You can implement its recommendations yourself, use another supplier or request a separate implementation proposal.
 
 **Integration & Automation** can be commissioned directly when the requirement is sufficiently defined. A paid assessment is not a prerequisite. Assessment, implementation and any subsequent maintenance are scoped and priced separately.

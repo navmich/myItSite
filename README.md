@@ -99,6 +99,14 @@ U laboratorního článku popíšu otázku či hypotézu, metodiku, prostředí 
 
 Na homepage se sekce článků zobrazí až při existenci skutečně publikovaného obsahu. Aktuálně jsou oba jazykové koncepty vypnuté.
 
+### RSS pro čtečky
+
+Společný feed je na `/feed.xml` ve formátu Atom 1.0. Odkaz je na všech přehledech článků a v HTML metadatech pro automatické nalezení čtečkou. Obsahuje **všechny publikované jazykové verze ze všech kategorií**, bez limitu počtu položek, od nejnovějších. Překlady jsou samostatné položky s vlastním jazykem a stabilním ID podle veřejné URL; čtenář tak dostane i nově publikovaný překlad.
+
+Každá položka obsahuje název, popis, kategorii, datum, odkaz a celý vykreslený text včetně kódu a tabulek. Relativní odkazy a obrázky se vyhodnocují vůči URL článku přes `xml:base`. Při úpravě vydaného článku mohu doplnit `last_modified_at` v ISO 8601, aby čtečka poznala datum aktualizace; `date` ponechávám jako datum publikace a neměním permalink. Bez článků je feed platný a prázdný. Koncepty s `published: false` ani archiv se do něj nedostanou.
+
+Feed vzniká nativním Liquidem při běžném buildu; nepotřebuje plugin ani ruční aktualizaci seznamu. Zveřejnění či vypnutí článku se projeví po dalším buildu a nasazení. U již doručeného článku nelze zaručit smazání z cache čtečky.
+
 ### Screenshoty a obrázky
 
 Soubory ukládám do `assets/img/nazev-clanku/`, například `assets/img/nazev-clanku/gc-log.png`. Používám krátké názvy bez mezer a diakritiky, rozumnou velikost a popisný alternativní text:
