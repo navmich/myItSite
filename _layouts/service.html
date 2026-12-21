@@ -2,5 +2,12 @@
 layout: page
 ---
 {% assign t = site.data.i18n[page.lang] %}
+{% assign language = site.data.languages | where: 'code', page.lang | first %}
+{% assign parent_service = site.services | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', page.parent | first %}
+{% if page.parent and parent_service %}
+<p><a href="{{ parent_service.url | relative_url }}">← {{ parent_service.title | escape }}</a></p>
+{% else %}
+<p><a href="{{ language.prefix | append: '/services/' | relative_url }}">← {{ t.nav.services }}</a></p>
+{% endif %}
 {{ content }}
 {% include service-cta.html %}

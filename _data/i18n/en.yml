@@ -1,4 +1,4 @@
-identity: Independent Software Engineer & Integration Consultant
+identity: Independent Software Engineer & Consultant
 skip_link: Skip to content
 navigation_label: Main navigation
 language_label: Language
@@ -9,28 +9,31 @@ nav:
   articles: Articles
   about: About
   contact: Contact
-service_cta: Discuss your problem
-engagements: Available for selected consulting, integration, automation and software development engagements, including B2B engineering contracts. Remote and on-site collaboration by arrangement.
+service_cta: Drop me a message
+engagements: Available for selected backend diagnostics, business systems and custom software engagements, including B2B software engineering contracts. Remote and on-site collaboration by arrangement.
 home:
-  headline: Less manual work. Better use of your existing systems.
-  intro: I help businesses simplify operations, connect existing software and automate repetitive work without unnecessarily replacing the tools they already use.
+  headline: Reliable systems. Efficient operations.
+  intro: I help businesses and engineering teams diagnose backend problems, improve existing systems and build focused software solutions where needed.
   primary_cta: Explore services
-  secondary_cta: Discuss your problem
-  enquiry_subject: Business workflow enquiry
-  hero_note: From understanding the problem to implementing a solution that makes economic sense.
-  services_title: A practical starting point
+  secondary_cta: Drop me a message
+  enquiry_subject: Software and consulting enquiry
+  hero_note: Independent assessment, practical recommendations and implementation where needed.
+  services_title: Three areas of focused support
   articles_title: Articles & Insights
-  articles_intro: Articles on business efficiency, technology decisions and reliable software engineering. Practical business perspectives alongside reproducible technical experiments.
+  articles_intro: Reproducible laboratory experiments, technical analyses, production case studies and business insights. Evidence and its context come first.
   articles_cta: Browse the articles
   about_title: About me
-  about_intro: I am an independent software engineer and integration consultant with over eight years of software development experience. I connect practical business needs with maintainable software solutions.
+  about_intro: I am an independent software engineer and consultant with over eight years of software development experience. I combine technical, business and economic perspectives to solve practical problems.
   about_cta: More about my background and approach
   contact_title: What would you like to improve?
   contact_cta: What to include in your enquiry
+  economics_title: Does the business case add up?
+  economics_intro: Explore illustrative workflow scenarios and compare released capacity with investment and ongoing costs in Business Systems.
+  economics_cta: Open the economics calculator
 approach:
   title: Not every problem needs new software.
-  intro: Technology is a means, not an objective. I first look for unnecessary work that can be removed, then consider how to make better use of existing tools. Solutions should remain understandable, maintainable and reliable.
-  costs: I consider the total cost — assessment, implementation, licensing, operation, maintenance and training — against the value the change can realistically create.
+  intro: I start with the problem and the available evidence. A backend issue may need a targeted correction; an inefficient workflow may need a simpler process or better use of existing tools. Integration or new software should follow a demonstrated need.
+  costs: I weigh the expected benefit against total cost, implementation effort, operational risk and ongoing maintenance. A small, well-supported change can be more useful than replacing a system.
   technology: Conventional software is preferable when it solves the problem adequately. AI is another possible tool when its benefits justify the costs and risks, including privacy, reliability and human verification.
 principles:
   title: Three principles behind my work
@@ -48,14 +51,14 @@ process:
   title: From understanding to a working solution
   steps:
     - title: Assessment
-      description: Understand the process and current situation.
+      description: Understand the problem and the current system or workflow.
     - title: Recommendations
-      description: Compare suitable options, benefits and total costs.
+      description: Compare suitable options, benefits, risks and total costs.
     - title: Implementation
-      description: Implement the agreed solution.
+      description: Implement the agreed changes or focused software solution.
     - title: Verification
       description: Check the result against the agreed criteria.
-  choice: The engagement may end with the assessment alone. You can implement the recommended changes yourself or ask me to carry them out. Existing tools or integrations may be sufficient; custom software development is optional.
+  choice: These are possible stages, not a mandatory sequence. An assessment is a standalone paid service with a written output; you can act on its recommendations yourself or use another supplier. A well-defined integration or development request can go straight to implementation. Custom development and ongoing maintenance are separate choices.
 scenarios:
   title: Problems worth looking into
   notice: Illustrative situations and possible approaches, not previous customer projects or promised results. Feasibility depends on the available systems, data and access.
@@ -118,16 +121,16 @@ calculator:
 about:
   technical_articles: Explore technical articles and experiments
 services:
-  intro: Start with a defined problem. I can assess the options, connect existing software or develop a focused solution when existing tools are insufficient. Scope and deliverables are agreed before work begins.
-  featured: Suggested starting point
+  intro: Three areas of support for business owners and engineering teams. Assessments are independent paid services with written outputs. Scope, evidence, deliverables and price are agreed in advance; a well-defined integration or development request can proceed directly to implementation.
 articles:
-  intro: Practical perspectives on business and technology, alongside technical investigations into reliable software. Translations are preferred where available; articles in other languages are clearly labelled.
+  intro: Reproducible laboratory experiments, technical analyses, production case studies and business insights. Laboratory observations are identified as experiments, with their methods, evidence and limitations. Translations are preferred where available; articles in other languages are clearly labelled.
   other_language: "Available in:"
   empty: No articles published yet.
   all: All articles
   category_navigation: Article categories
   back: Back to all articles
   reading_minutes: min read
+  related_services: Related services
 article_categories:
   business:
     title: Business & Technology
@@ -140,3 +143,9 @@ article_categories:
 sample_report:
   illustrative: Illustrative sample — not a customer engagement
   view: View the sample report
+
+article_types:
+  laboratory_experiment: Laboratory experiment
+  technical_analysis: Technical analysis
+  production_case_study: Production case study
+  business_insight: Business & technology insight

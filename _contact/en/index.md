@@ -1,21 +1,25 @@
 ---
-layout: page
 lang: en
 translation_key: contact
-section: contact
 published: true
-title: Discuss your problem
-description: Describe the workflow you would like to improve and the systems involved. Contact Michal Navratil about a practical next step.
+enquiry_subject: Software and consulting enquiry
+title: Get in touch
+description: Contact Michal Navratil about backend performance, data consistency, business systems or focused custom software development. A short description is enough to start.
 permalink: /contact/
 ---
 
-**Michal Navratil** — Independent Software Engineer & Integration Consultant
+**Michal Navratil** — Independent Software Engineer & Consultant
 
-Tell me what takes unnecessary time, where information gets lost or what you would like your systems to do better. A short description is enough to start.
+A short description is enough to start. Tell me what is happening and what you would like to improve; you do not need a formal specification or a prepared presentation.
 
-[Discuss your problem](mailto:michal@michalnavratil.com?subject=Business%20workflow%20enquiry){: .button}
+{% include service-cta.html %}
 
-[michal@michalnavratil.com](mailto:michal@michalnavratil.com)
+## What can I help with?
+
+- Backend performance problems, response times or resource use.
+- Data consistency and reliability problems, including duplicate or missing processing.
+- Business workflows, disconnected applications or an integration requirement.
+- A focused custom software development requirement.
 
 ## Useful information for your first message
 
@@ -24,6 +28,8 @@ Tell me what takes unnecessary time, where information gets lost or what you wou
 - What outcome would make a difference.
 - Any relevant timing, access or operational constraints.
 
-Please leave out credentials and confidential customer data. We can agree on the information needed for a defined next step.
+**Do not send credentials or sensitive customer data by ordinary email.** We can agree on the information needed and a suitable way to share it.
 
-Remote collaboration and on-site engagements are available by arrangement. I take on selected consulting, integration, automation and software development work, including B2B engineering contracts.
+Assessments are independent paid services with written outputs. A sufficiently defined integration or development request can go directly to implementation. We agree on the scope, deliverables and price before work begins.
+
+Remote collaboration and on-site engagements are available by arrangement. I take on selected diagnostics, consulting and implementation projects, including B2B software engineering contracts.

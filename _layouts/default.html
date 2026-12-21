@@ -12,7 +12,7 @@
   </main>
   <footer class="site-footer">
     <p>Michal Navratil · {{ t.identity }}</p>
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a class="button button-secondary" href="mailto:{{ site.email }}?subject={{ t.home.enquiry_subject | url_encode | replace: '+', '%20' }}">{{ t.service_cta }}</a>
   </footer>
 </body>
 </html>

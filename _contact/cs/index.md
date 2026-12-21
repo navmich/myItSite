@@ -1,29 +1,35 @@
 ---
-layout: page
 lang: cs
 translation_key: contact
-section: contact
 published: true
-title: Probrat váš problém
-description: Popište postup, který chcete zlepšit, a používané systémy. Domluvíme se na vhodném dalším kroku.
+enquiry_subject: Software a konzultace – poptávka
+title: Kontakt
+description: Napište Michalu Navratilovi ohledně výkonu backendu, konzistence dat, firemních systémů nebo vývoje softwaru na míru. Pro začátek stačí stručný popis.
 permalink: /cs/contact/
 ---
 
-**Michal Navratil** — Nezávislý technologický konzultant a softwarový inženýr
+**Michal Navratil** — Nezávislý softwarový inženýr a konzultant
 
-Napište mi, co zbytečně zabírá čas, kde se ztrácejí informace nebo co by vaše systémy měly zvládat lépe. Pro začátek stačí krátký popis.
+Pro začátek stačí krátký popis. Napište mi, co se děje a co byste chtěli zlepšit; nepotřebujete formální zadání ani připravenou prezentaci.
 
-[Probrat váš problém](mailto:michal@michalnavratil.com?subject=Propojen%C3%AD%20syst%C3%A9m%C5%AF%20a%20zjednodu%C5%A1en%C3%AD%20pr%C3%A1ce){: .button}
+{% include service-cta.html %}
 
-[michal@michalnavratil.com](mailto:michal@michalnavratil.com)
+## S čím se na mě můžete obrátit?
+
+- Problémy s výkonem backendu, odezvou nebo využitím prostředků.
+- Potíže s konzistencí dat a spolehlivostí zpracování včetně duplicit či chybějících operací.
+- Firemní postupy, nepropojené aplikace nebo konkrétní integrační požadavek.
+- Účelový vývoj softwaru na míru.
 
 ## Co pomůže v první zprávě
 
-- Jak práce probíhá dnes a co ji komplikuje.
+- Jak práce či systém funguje dnes a co způsobuje potíže.
 - Které aplikace nebo systémy používáte.
 - Jaký výsledek by vám pomohl.
 - Případná omezení termínu, přístupu nebo provozu.
 
-Přístupové údaje a důvěrná zákaznická data zatím neposílejte. Na potřebných podkladech pro konkrétní další krok se domluvíme.
+**Běžným e-mailem neposílejte přístupové údaje ani citlivá zákaznická data.** Na potřebných podkladech i vhodném způsobu předání se domluvíme.
 
-Spolupráce je možná na dálku i osobně podle domluvy. Přijímám vybrané konzultace, projekty propojení systémů, automatizace a vývoje softwaru i B2B spolupráce na vývoji.
+Analýzy a technická posouzení jsou samostatné placené služby s písemným výstupem. Dostatečně vymezený integrační či vývojový požadavek může přejít rovnou do realizace. Rozsah, výstupy a cenu domlouváme před zahájením práce.
+
+Spolupráce je možná na dálku i osobně podle domluvy. Přijímám vybrané diagnostické, konzultační a realizační projekty i B2B spolupráce na vývoji softwaru.

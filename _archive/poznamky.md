@@ -1,0 +1,1 @@
+V budoucnu pridat moznost rezervovat si videohovor (calendly nebo jinde - teams / zoom apod)

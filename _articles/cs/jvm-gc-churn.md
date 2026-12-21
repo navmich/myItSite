@@ -4,6 +4,10 @@ lang: cs
 translation_key: jvm-gc-churn
 section: articles
 category: technical
+article_type: laboratory_experiment
+related_services:
+  - service: backend-diagnostics
+    assessment: performance-assessment
 published: false
 permalink: /cs/articles/jvm-gc-churn.html
 title: "Chování G1 GC při intenzivní alokaci krátkodobých objektů"
@@ -34,11 +38,11 @@ jcmd "$PID" JFR.start name=allocation settings=profile
 
 ## Údaje o alokaci z JFR
 
-![Statistiky alokace vláken v JFR](/assets/img/jvm-gc-churn/jmc-alloc.png)
+[Screenshot z JFR je potřeba doplnit a ověřit před zveřejněním.]
 
 | Režim | Alokováno (JFR) | Živé objekty po GC | Průměrná pauza |
 | :--- | :--- | :--- | :--- |
 | `CHURN` | 8,002.33 MiB | ~12 MiB | 1.39 ms |
 | `REUSE` | 0.06 MiB | ~12 MiB | 0.00 ms |
 
-Úplný zdrojový kód je k dispozici v [repozitáři reservanto-lab](https://github.com/...).
+[Ověřený odkaz na zdrojový repozitář je potřeba doplnit před zveřejněním.]

@@ -3,19 +3,21 @@ lang: en
 translation_key: about
 published: true
 title: About me
-description: Michal Navratil — independent software engineer and integration consultant. Professional background, engineering approach and ongoing technical research.
+description: Michal Navratil — independent software engineer and consultant. Professional background, engineering approach and ongoing technical research.
 permalink: /about/
 ---
 
 ![Michal Navratil]({{ '/michal_photo.jpg' | relative_url }}){: .about-portrait width="128" height="128"}
 
-I am **Michal Navratil**, an independent software engineer and integration consultant with **over eight years of software development experience**. I focus on connecting business systems, simplifying workflows and building maintainable software solutions.
+I am **Michal Navratil**, an independent software engineer and consultant with **over eight years of software development experience**. My work spans backend diagnostics, business systems and focused custom software development.
 
 ## How I work
 
-I start with the actual problem and the workflow around it. My principles are pragmatism, economics and reliability: choose the simplest sufficient solution, consider its total cost and keep its operation predictable. Suitable existing tools are often worth retaining; custom software is one option when the need justifies it.
+I start with the actual problem and the system or workflow around it. I combine technical investigation with business priorities and economic judgement. My principles are pragmatism, economics and reliability: choose the simplest sufficient solution, consider its total cost and keep its operation predictable. Suitable existing tools are often worth retaining; custom software is one option when the need justifies it.
 
 I am available for selected consulting and implementation projects, as well as B2B software engineering engagements. Remote and on-site collaboration are possible by arrangement.
+
+My three service areas are [Backend Diagnostics]({% link _services/en/backend-diagnostics.md %}), [Business Systems]({% link _services/en/business-systems.md %}) and [Custom Software Development]({% link _services/en/custom-software.md %}).
 
 ## Technical background
 
@@ -25,10 +27,10 @@ My broader technology background includes Spring, Hibernate, SQL, REST APIs and 
 
 ## Ongoing research and development
 
-I use reproducible laboratory experiments to investigate transactions, data consistency, concurrency, idempotency, retries, event delivery, observability and performance diagnostics. This research supports my professional development; laboratory observations are identified as such and do not imply production experience in every area.
+I use controlled, reproducible experiments to investigate system behaviour, test failure scenarios and validate technical hypotheses. My approach prioritises measurable evidence over assumptions. Laboratory write-ups describe their environment, methods, observations and limitations; production case studies are identified separately and only published when supported by actual work and suitable permission.
 
 {% include technical-articles-link.html %}
 
 ## Working together
 
-If you have a workflow to improve or a clearly defined engineering need, [describe your problem]({% link _contact/en/index.md %}). We can identify the information needed and a suitable next step.
+If you have a backend concern, a workflow to improve or a clearly defined engineering need, [send me a short message]({% link _contact/en/index.md %}). We can identify the information needed and a suitable next step.

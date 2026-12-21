@@ -1,0 +1,27 @@
+{% capture service_links %}
+  {% for reference in page.related_services %}
+    {% assign related_service = site.services | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', reference.service | first %}
+    {% if related_service %}
+      {% assign related_url = related_service.url %}
+      {% assign related_title = related_service.title %}
+      {% assign valid_reference = true %}
+      {% if reference.assessment %}
+        {% assign assessment = related_service.assessments | where: 'id', reference.assessment | first %}
+        {% if assessment %}
+          {% assign related_url = related_url | append: '#' | append: assessment.id %}
+          {% assign related_title = assessment.title %}
+        {% else %}
+          {% assign valid_reference = false %}
+        {% endif %}
+      {% endif %}
+      {% if valid_reference %}<li><a href="{{ related_url | relative_url }}">{{ related_title | escape }}</a></li>{% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign service_links = service_links | strip %}
+{% if service_links != '' %}
+<section class="service-context" aria-labelledby="related-services-title">
+  <h2 id="related-services-title">{{ t.articles.related_services }}</h2>
+  <ul>{{ service_links }}</ul>
+</section>
+{% endif %}

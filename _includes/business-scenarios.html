@@ -1,0 +1,10 @@
+{% assign t = site.data.i18n[page.lang] %}
+<section class="business-examples" id="business-scenarios" aria-labelledby="scenarios-title">
+  <h2 id="scenarios-title">{{ t.scenarios.title }}</h2>
+  <p class="section-note">{{ t.scenarios.notice }}</p>
+  <div class="scenario-grid">
+    {% for scenario in t.scenarios.items %}
+    <section><h3>{{ scenario.title }}</h3><p>{{ scenario.problem }}</p><p class="small">{{ scenario.approach }}</p></section>
+    {% endfor %}
+  </div>
+</section>

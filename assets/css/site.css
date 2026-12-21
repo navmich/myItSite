@@ -54,6 +54,18 @@ article h3 { margin-top: 1.5rem; }
 .service-list > li { padding: 1.35rem; margin: 0; border: 1px solid var(--line); border-radius: 4px; background: white; }
 .service-list h2, .service-list h3 { margin: 0 0 0.7rem; font-size: 1.16rem; }
 .service-list p:last-child { margin-bottom: 0; }
+.service-list > li { min-width: 0; }
+.service-list-children { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.service-offerings { list-style: none; padding: 0; margin: 1.25rem 0; }
+.service-offerings li { margin: 0; padding-block: 0.9rem; border-top: 1px solid var(--line); }
+.service-offerings a { font-weight: 600; }
+.service-offerings p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.service-availability { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.service-context { margin-top: 2rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 4px; }
+.service-context ul { margin-bottom: 0; }
+.assessment-section { scroll-margin-top: 1rem; }
+.business-examples { margin-block: 2.5rem; }
+.layout-service .is-interactive .calculator-body { grid-template-columns: 1fr; }
 .approach, .economics-calculator { padding: 1.8rem; background: var(--soft); border-radius: 4px; }
 .process { --process-gap: 1.5rem; --process-size: 2rem; --process-line: #b7cbd9; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--process-gap); list-style: none; padding: 0; margin: 1.5rem 0; }
 .process li { position: relative; min-width: 0; margin: 0; }
@@ -67,6 +79,7 @@ article h3 { margin-top: 1.5rem; }
 .scenario-grid section { border-top: 1px solid var(--line); padding-top: 1.2rem; }
 .section-note, .small, .meta { color: var(--muted); font-size: 0.9rem; }
 .background-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+.background-grid > :only-child { grid-column: 1 / -1; max-width: 760px; }
 .contact-summary { border-top: 1px solid var(--line); padding-top: 2rem; }
 .service-cta { margin-block: 1.5rem; }
 .sample-report { margin-block: 2rem; padding: 1.25rem; border: 1px solid var(--line); }

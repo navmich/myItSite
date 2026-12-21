@@ -1,11 +1,29 @@
-{% assign services = site.services | where: 'published', true | where: 'lang', page.lang | sort: 'order' %}
+{% assign local_services = site.services | where: 'published', true | where: 'lang', page.lang | sort: 'order' %}
+{% if include.parent %}
+  {% assign services = local_services | where: 'parent', include.parent %}
+{% else %}
+  {% assign services = local_services | where_exp: 'service', 'service.parent == nil' %}
+{% endif %}
 {% assign service_heading = include.heading | default: 'h3' %}
-<ul class="service-list">
+<ul class="service-list{% if include.parent %} service-list-children{% endif %}">
   {% for service in services %}
   <li>
-    {% if service.featured %}<p class="eyebrow">{{ t.services.featured }}</p>{% endif %}
+    {% if service.icon %}{% include principle-icon.html id=service.icon %}{% endif %}
     <{{ service_heading }}><a href="{{ service.url | relative_url }}">{{ service.title | escape }}</a></{{ service_heading }}>
     <p>{{ service.summary | escape }}</p>
+    {% assign children = local_services | where: 'parent', service.translation_key %}
+    {% if service.assessments or children.size > 0 %}
+    <ul class="service-offerings">
+      {% for assessment in service.assessments %}
+      <li><a href="{{ service.url | append: '#' | append: assessment.id | relative_url }}">{{ assessment.title | escape }}</a><p>{{ assessment.summary | escape }}</p></li>
+      {% endfor %}
+      {% for child in children %}
+      <li><a href="{{ child.url | relative_url }}">{{ child.title | escape }}</a><p>{{ child.summary | escape }}</p></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if service.examples %}<p class="small">{{ service.examples | escape }}</p>{% endif %}
+    {% if service.availability_note %}<p class="small service-availability">{{ service.availability_note | escape }}</p>{% endif %}
   </li>
   {% endfor %}
 </ul>

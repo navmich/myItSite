@@ -1,0 +1,21 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign sitemap_services = site.services | where: 'published', true %}
+{% assign sitemap_articles = site.articles | where: 'published', true %}
+{% assign sitemap_contacts = site.contact | where: 'published', true %}
+{% assign sitemap_about = site.about | where: 'published', true %}
+{% assign sitemap_pages = site.pages | concat: sitemap_services | concat: sitemap_articles | concat: sitemap_contacts | concat: sitemap_about | sort: 'url' %}
+{% capture category_ids %}{% include article-category-ids.html %}{% endcapture %}
+{% assign active_categories = category_ids | split: '|' %}
+{% for entry in sitemap_pages %}
+  {% assign include_entry = true %}
+  {% if entry.article_category %}{% unless active_categories contains entry.article_category %}{% assign include_entry = false %}{% endunless %}{% endif %}
+  {% if entry.layout and entry.sitemap != false and entry.noindex != true and entry.redirect_to == nil and include_entry %}
+  <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
+  {% endif %}
+{% endfor %}
+</urlset>

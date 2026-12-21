@@ -8,9 +8,9 @@ The website supports an independent software engineering and consulting business
 
 Current professional positioning:
 
-**Independent Software Engineer & Integration Consultant**
+**Independent Software Engineer & Consultant**
 
-Primary areas: business systems integration, process automation and backend reliability.
+Primary areas: Backend Diagnostics, Business Systems and Custom Software Development.
 
 The website is a long-term professional asset, not a temporary portfolio or a traditional CV. Its architecture must allow services, content and languages to evolve independently.
 
@@ -37,7 +37,7 @@ If a simpler solution satisfies the requirements, prefer it. Do not sacrifice co
 - Keep shared HTML, CSS and navigation centrally maintained.
 - Use standard HTML and CSS whenever sufficient.
 - The site must remain functional with JavaScript disabled.
-- The homepage economics calculator is an explicitly authorised exception: use a small standalone vanilla JavaScript file with no dependencies. Keep all input and calculations in the browser, without transmission, storage or tracking. Provide a readable static example from the same default assumptions when JavaScript is unavailable. Navigation, language switching and content listings must remain independent of JavaScript.
+- The Business Systems economics calculator is an explicitly authorised exception: use a small standalone vanilla JavaScript file with no dependencies. Keep all input and calculations in the browser, without transmission, storage or tracking. Provide a readable static example from the same default assumptions when JavaScript is unavailable. Navigation, language switching and content listings must remain independent of JavaScript.
 - Do not introduce React, Vite, SPA frameworks, a backend, a database, a CMS or external runtime dependencies without explicit approval.
 - Do not add plugins, packages, build steps or third-party services unless necessary and explicitly approved.
 - Follow existing repository conventions unless the task requires changing them.
@@ -108,13 +108,15 @@ Use first-person singular where appropriate. Avoid corporate language that false
 
 The current commercial focus is:
 
-- Business Systems & Integration Assessment.
-- Software Integration & Automation.
+- Backend Diagnostics: Performance Assessment and Data Consistency Assessment, separately or combined.
+- Business Systems: Business Systems Assessment and Integration & Automation, independently available.
 - Custom Software Development within clearly defined scopes.
+
+Assessments are standalone paid services with written outputs. Well-defined integration or development work does not require a paid assessment first. Backend Diagnostics and Business Systems are service areas, not additional billable assessments.
 
 Selected B2B software engineering engagements are also possible.
 
-Do not introduce or advertise additional services without explicit approval. Advanced performance audits, specialised data consistency audits and technical training are possible future services, not current offers unless explicitly activated by the owner.
+Do not introduce or advertise additional services without explicit approval. Backend assessments are targeted diagnostics, not comprehensive architecture or security audits, certification or unlimited incident management. Technical training is not a current offer.
 
 - Do not invent credentials, certifications, experience, customers, testimonials, case studies or completed projects.
 - Do not inflate professional titles or expertise.
@@ -162,7 +164,7 @@ Preserve the existing restrained visual identity:
 - Simple shared navigation.
 - Minimal visual decoration.
 
-Represent Pragmatism, Economics and Reliability using the shared, accessible outline SVG icons. Keep the homepage focused on business needs; detailed technology information belongs on the About pages.
+Represent Pragmatism, Economics and Reliability using the shared, accessible outline SVG icons. Keep the homepage balanced across the three service areas; detailed technology information belongs on the About and service pages. Business scenarios and the economics calculator belong under Business Systems. Service areas reuse the shared outline SVG icon style.
 
 Use semantic HTML, logical heading hierarchy, accessible links, descriptive image alternative text and visible keyboard focus.
 

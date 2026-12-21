@@ -16,6 +16,7 @@
   <li>
     <{{ article_heading }}><a href="{{ post.url | relative_url }}" lang="{{ post.lang }}" hreflang="{{ post.lang }}">{{ post.title | escape }}</a></{{ article_heading }}>
     {% if post.date %}<time class="small" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>{% endif %}
+    {% if t.article_types[post.article_type] %}<p class="small">{{ t.article_types[post.article_type] }}</p>{% endif %}
     {% if post.lang != page.lang %}<p class="language-notice">{{ t.articles.other_language }} <span lang="{{ post.lang }}">{{ article_language.name }}</span></p>{% endif %}
     {% if post.description %}<p lang="{{ post.lang }}">{{ post.description | escape }}</p>{% endif %}
     {% if post.reading_minutes %}<p class="small">{{ post.reading_minutes }} {{ t.articles.reading_minutes }}</p>{% endif %}

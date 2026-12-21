@@ -4,6 +4,10 @@ lang: en
 translation_key: jvm-gc-churn
 section: articles
 category: technical
+article_type: laboratory_experiment
+related_services:
+  - service: backend-diagnostics
+    assessment: performance-assessment
 published: false
 permalink: /articles/jvm-gc-churn.html
 title: "G1 GC Behaviour Under High Allocation Churn"
@@ -34,11 +38,11 @@ jcmd "$PID" JFR.start name=allocation settings=profile
 
 ## JFR Allocation Evidence
 
-![JFR Thread Allocation Statistics](/assets/img/jvm-gc-churn/jmc-alloc.png)
+[JFR screenshot still needs to be supplied and verified before publication.]
 
 | Mode | Allocated (JFR) | Live Set After GC | Avg Pause |
 | :--- | :--- | :--- | :--- |
 | `CHURN` | 8,002.33 MiB | ~12 MiB | 1.39 ms |
 | `REUSE` | 0.06 MiB | ~12 MiB | 0.00 ms |
 
-Full source code is available in the [reservanto-lab repository](https://github.com/...).
+[A verified source repository link still needs to be supplied before publication.]

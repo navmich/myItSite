@@ -4,18 +4,17 @@ translation_key: integration-assessment
 title: Analýza firemních systémů
 subtitle: Méně ruční práce, lepší využití stávajícího softwaru a spolehlivější tok informací ve firmě.
 description: Posouzení konkrétního pracovního postupu, možností propojení a automatizace s doporučeními před investicí do realizace.
-summary: Zjistěte, kde práci komplikují ruční činnosti a nepropojené systémy, a porovnejte vhodná zlepšení před investicí.
+summary: Analýza postupů, posouzení systémů, varianty zlepšení a ekonomická proveditelnost.
 permalink: /cs/services/integration-assessment/
 published: true
-featured: true
 order: 10
-cta: Probrat váš problém
+parent: business-systems
 enquiry_subject: Analýza firemních systémů – poptávka
 ---
 
 Před nákupem další aplikace nebo zadáním vývoje je užitečné pochopit, co práci skutečně komplikuje. Posoudím **jeden dohodnutý pracovní postup nebo problém s propojením systémů** a porovnám praktické možnosti zlepšení, včetně lepšího využití nástrojů, které už máte.
 
-Dostanete písemnou analýzu a doporučení seřazená podle priority. Rozsah, výstupy a pevnou cenu analýzy si dohodneme před zahájením práce. O případné realizaci se rozhodnete samostatně.
+Jde o samostatnou placenou konzultační a diagnostickou službu pro majitele firem a provozní manažery, nikoli jen o přípravnou schůzku před realizací. Dostanete písemnou analýzu a doporučení seřazená podle priority. Rozsah, výstupy a pevnou cenu analýzy si dohodneme před zahájením práce. O případné realizaci se rozhodnete samostatně.
 
 {% include service-cta.html %}
 
@@ -51,7 +50,7 @@ Potvrzená zjištění odděluji od doporučení a předpokladů. Uvidíte tak, 
 3. Projdu postup na dálku nebo osobně, přednostně s přístupem pouze pro čtení a existujícími exporty.
 4. Probereme písemnou analýzu, priority a možné další kroky.
 
-Doporučení můžete realizovat vlastními silami nebo si vyžádat samostatný návrh [propojení softwaru a automatizace]({% link _services/cs/software-integration.md %}) či [vývoje softwaru na míru]({% link _services/cs/custom-software.md %}). Rozsah a cenu realizace i následné údržby domlouváme zvlášť.
+Doporučení můžete realizovat vlastními silami, s jiným dodavatelem nebo si vyžádat samostatný návrh [integrace a automatizace]({% link _services/cs/software-integration.md %}) či [vývoje softwaru na míru]({% link _services/cs/custom-software.md %}). Rozsah a cenu realizace i následné údržby domlouváme zvlášť.
 
 ## Dává změna ekonomický smysl?
 
@@ -59,7 +58,7 @@ Porovnávám očekávané omezení ruční práce, chyb nebo zpoždění s nákl
 
 Uvolněný čas zaměstnanců je kapacita, kterou lze využít jinde; automaticky nejde o úsporu peněz. Pokud je vhodnější zachovat současný způsob práce nebo upravit jen malou část postupu, mělo by to z doporučení jasně vyplynout.
 
-Vztah mezi uvolněnou kapacitou a náklady si můžete vyzkoušet v [ekonomické kalkulačce]({{ '/cs/#economics-calculator' | relative_url }}). Hodnoty jsou ilustrační předpoklady, nikoli cenová nabídka.
+Vztah mezi uvolněnou kapacitou a náklady si můžete vyzkoušet v [ekonomické kalkulačce]({{ '/cs/services/business-systems/#economics-calculator' | relative_url }}). Hodnoty jsou ilustrační předpoklady, nikoli cenová nabídka.
 
 ## Rozsah a cena
 

@@ -47,9 +47,11 @@ Samotné otevření zdrojového HTML v prohlížeči nestačí: Liquid a Markdow
 | Krátké texty úvodu, navigace, společné popisky | `_data/i18n/en.yml`, `_data/i18n/cs.yml` |
 | Jazyky a jejich URL prefixy | `_data/languages.yml` |
 | Pořadí a klíče navigace (URL se hledají podle `translation_key` a `lang`) | `_data/navigation.yml` |
-| Služby | `_services/en/`, `_services/cs/` |
+| Oblasti a podslužby | `_services/en/`, `_services/cs/`; vazba přes `parent` |
 | Články | `_articles/en/`, `_articles/cs/` |
 | Vstupní stránky přehledů článků | `articles/index.html`, `cs/articles/index.html` |
+| Typ článku a kontextové odkazy | `article_type` a `related_services` ve front matter; popisky ve slovnících |
+| Sitemap a pravidla pro roboty | `sitemap.xml`, `robots.txt` |
 | Kategorie článků a jejich pořadí | `_data/article_categories.yml`; popisky v jazykových slovnících |
 | Kontakt | `_contact/en/index.md`, `_contact/cs/index.md` |
 | O mně | `_about/en/index.md`, `_about/cs/index.md` |
@@ -68,6 +70,10 @@ Vytvořím `_articles/en/nazev-clanku.md` s front matter:
 lang: en
 translation_key: nazev-clanku
 category: technical
+article_type: laboratory_experiment
+related_services:
+  - service: backend-diagnostics
+    assessment: performance-assessment
 title: "Article title"
 subtitle: "Optional short subtitle"
 description: "Short description for search engines."
@@ -79,9 +85,19 @@ published: true
 
 Pod něj píšu Markdown. Layout `article` a sekce navigace se dědí z konfigurace. Seznam se aktualizuje automaticky z kolekce a řadí se od nejnovějšího data. Existující URL článků neměním. Ukázky kódu ohraničuji trojitými backticky a uvedu jazyk (`java`, `sql`, `bash` apod.). Výsledky, verze a omezení experimentu uvádím podle skutečných podkladů.
 
-Povinná metadata jsou `lang`, `translation_key`, `category`, `title`, `description`, `date`, `permalink` a pro zveřejnění `published: true`. `subtitle` je volitelný. Případné `reading_minutes` zadávám jen jako spolehlivě určené kladné celé číslo; délka čtení se neodhaduje automaticky.
+Povinná metadata jsou `lang`, `translation_key`, `category`, `title`, `description`, `date`, `permalink` a pro zveřejnění `published: true`. `subtitle`, `article_type` a `related_services` jsou volitelné. Případné `reading_minutes` zadávám jen jako spolehlivě určené kladné celé číslo; délka čtení se neodhaduje automaticky.
 
 Článek je výchozím nastavením neveřejný. Zveřejním ho přes `published: true`; `published: false` zabrání vytvoření jeho HTML i zařazení do přehledů a jazykových odkazů. Nastavení platí pro každý jazykový soubor samostatně.
+
+### Typ a struktura článku
+
+`article_type` rozlišuje `laboratory_experiment`, `technical_analysis`, `production_case_study` a `business_insight`. Je nezávislý na kategorii; sdílené popisky jsou v `article_types` obou slovníků. Označení se ukáže na detailu i v přehledu. Produkční případovou studii použiji pouze pro skutečnou doloženou práci s odpovídajícím souhlasem; laboratorní experiment není klientská reference.
+
+U laboratorního článku popíšu otázku či hypotézu, metodiku, prostředí a verze, reprodukovatelný postup, skutečné výsledky a podklady, interpretaci, praktické důsledky a omezení. Běžný Markdown podporuje všechny tyto části; nové články se automaticky nevytvářejí. Oba současné koncepty `jvm-gc-churn` zůstávají nepublikované a před vydáním vyžadují doplnění a ověření screenshotu i odkazu na zdrojový kód.
+
+`related_services` odkazuje přes `service` na `translation_key` služby ve stejném jazyce. Volitelné `assessment` je ID z jejího pole `assessments`, například `performance-assessment` nebo `data-consistency-assessment`. Bez něj vede odkaz na celou oblast či samostatnou službu. Neexistující, vypnuté nebo nepřeložené cíle se nevykreslí; při kontrole před vydáním ověřím, že zamýšlený odkaz skutečně vznikl.
+
+Na homepage se sekce článků zobrazí až při existenci skutečně publikovaného obsahu. Aktuálně jsou oba jazykové koncepty vypnuté.
 
 ### Screenshoty a obrázky
 
@@ -116,7 +132,7 @@ Další kategorii přidám takto: doplním `id` a `order` do `_data/article_cate
 
 Obě varianty jsou v kolekci `_contact/`: `_contact/en/index.md` a `_contact/cs/index.md`. Upravím příslušný Markdown; ponechám `translation_key: contact`, správné `lang`, přeložený název a popis a `permalink: /contact/` nebo `/cs/contact/`. Layout `page` a sekce `contact` se dědí z konfigurace.
 
-Stejně jako u článků a služeb je pro zveřejnění potřeba `published: true`. `published: false` vypne danou variantu včetně odkazu v navigaci a na úvodu. Přepínač propojuje publikované varianty; chybějící překlad kontaktu má označený odkaz na úvod v cílovém jazyce. E-mail v patičce a na úvodu se nastavuje samostatně přes `email` v `_config.yaml`.
+Stejně jako u článků a služeb je pro zveřejnění potřeba `published: true`. `published: false` vypne danou variantu včetně odkazu v navigaci a na úvodu. Přepínač propojuje publikované varianty; chybějící překlad kontaktu má označený odkaz na úvod v cílovém jazyce. Adresu nastavuji pouze přes `email` v `_config.yaml`. Sdílená tlačítka mají text „Drop me a message“ / „Napište mi“ a používají `mailto:` s předmětem podle služby; adresa se na stránkách nevypisuje. V HTML atributu `href` zůstává čitelná, takže jde o skrytí viditelného textu, nikoli ochranu před všemi scrapery. Výchozí předmět je v jazykovém slovníku; služba nebo kontakt ho může přepsat přes `enquiry_subject`.
 
 ## O mně a profesní principy
 
@@ -126,7 +142,7 @@ Texty tří pilířů jsou pod `principles` ve slovnících, SVG v `_includes/pr
 
 ## Ekonomická kalkulačka
 
-Je pouze na úvodu s kotvou `#economics-calculator`; odkazuje na ni i analýza systémů. Používá jeden společný include a samostatný vanilla JavaScript, který se načítá jen na stránkách s `economics_calculator: true`. Žádný vstup se neodesílá ani neukládá.
+Je na `/services/business-systems/#economics-calculator` a `/cs/services/business-systems/#economics-calculator`, spolu s ilustračními scénáři. Původní kotvy `/#economics-calculator` a `/cs/#economics-calculator` zůstávají jako krátké rozcestí na nové umístění; nejde o další instanci kalkulačky. Analýza firemních systémů odkazuje přímo na kalkulačku v příslušném jazyce. Používá jeden společný include a samostatný vanilla JavaScript, který se načítá jen na stránkách s `economics_calculator: true`. Žádný vstup se neodesílá ani neukládá.
 
 Rozsahy, kroky a výchozí hodnoty jsou v `_data/economics.yml`. Společné jsou počty, hodiny a procenta; `locales.en` má EUR a `locales.cs` CZK. Jde o nezávislé modelové předpoklady, nikoli kurzové přepočty. Texty patří do `calculator` ve slovnících.
 
@@ -136,18 +152,28 @@ Bez JavaScriptu zůstává výpočet výchozích předpokladů v Liquid a čitel
 
 Před dokončením změny ověřím v obou jazycích výchozí hodnoty, vlastní vstupy, nulovou práci, nulové omezení, nulovou investici, provozní náklady vyšší než přínos, roční přepočty, návratnost, reset, klávesnici a režim bez JavaScriptu. Uvolněnou kapacitu nikdy nepopisuji jako automatickou úsporu mezd.
 
+## Hierarchie služeb
+
+- **Backend Diagnostics / Diagnostika backendu:** `/services/backend-diagnostics/` a český ekvivalent. Dva samostatně poptatelné assessmenty používají kotvy `#performance-assessment` a `#data-consistency-assessment`; lze je objednat i společně.
+- **Business Systems / Firemní systémy:** `/services/business-systems/`. Pod tuto oblast patří analýza na zachované `/services/integration-assessment/` a realizace integrací na zachované `/services/software-integration/`.
+- **Custom Software Development / Vývoj softwaru na míru:** zachované `/services/custom-software/`, samostatně dostupná hlavní oblast.
+
+Všechny cesty mají český ekvivalent s `/cs`. Oblasti Backend Diagnostics a Business Systems nejsou další samostatně účtované assessmenty. Analýza je nezávislá placená služba s písemným výstupem; u jasného realizačního zadání není povinná. Rozsah a cenu realizace i údržby domlouvám samostatně.
+
 ## Přidání nebo vypnutí služby
 
 Zkopíruji strukturu existující služby do `_services/en/slug.md` a `_services/cs/slug.md`. Obě varianty mají stejný `translation_key`, vlastní `lang`, `title`, `description`, `summary` a `permalink` (`/services/slug/` a `/cs/services/slug/`). Dále nastavím:
 
 - `published: true` pro veřejnou nabídku; bez něj je služba výchozím nastavením nezveřejněná.
 - `order` pro pořadí v přehledech.
-- `featured: true`, pokud ji chci zvýraznit na úvodu.
+- `parent: business-systems` pro podslužbu; hlavní oblasti `parent` nemají.
+- `icon` pro hlavní oblast (`backend-diagnostics`, `business-systems`, `custom-software`); tvary jsou ve společném SVG include.
+- Volitelné `examples` a `availability_note` pro krátké doplnění karty.
 - `enquiry_subject` pro předmět e-mailu a volitelně `cta` pro text tlačítka.
 
-Layout `service` i sekce navigace se dědí z konfigurace. Úvod i přehled služeb čtou stejná metadata, další seznamy ručně neupravuji. Novou nabídku zveřejňuji až po vlastním věcném schválení.
+Layout `service` i sekce navigace se dědí z konfigurace. Úvod i přehled služeb čtou stejná metadata: zobrazí hlavní oblasti podle `order` a jejich publikované podslužby podle `parent`. Samostatné backend assessmenty jsou pole `assessments` v zastřešující stránce (`id`, `title`, `summary`, `enquiry_subject`); její text používá stejná ID a předměty. Další seznamy ručně neupravuji. Novou nabídku zveřejňuji až po vlastním věcném schválení.
 
-Službu vypnu nastavením `published: false` v **obou variantách** nebo přesunem do `_archive/`. Pouhé odstranění odkazu či `featured: false` stránku nezneveřejní. Pole `status` se nepoužívá; rozhoduje nativní `published`.
+Službu vypnu nastavením `published: false` v **obou variantách** nebo přesunem do `_archive/`. Pouhé odstranění odkazu stránku nezneveřejní. Pole `status` se nepoužívá; rozhoduje nativní `published`.
 
 ### Ukázková zpráva z analýzy
 
@@ -179,13 +205,13 @@ Veřejné `assets/` se kopírují do buildu samostatně: vypnutí metadat skryje
 
 Rozepsané stránky mají `published: false`; archivované zdroje a jejich neveřejné přílohy patří do `_archive/`, který je vyloučený z buildu. Nepoužívám `--unpublished` ani `--drafts` pro veřejný výstup. Archiv v Git repozitáři není bezpečné místo pro tajné údaje.
 
-Původní audit je beze změny v `_archive/audit/index.html`. Veřejné `/audit/` obsahuje jen vysvětlení s `noindex`. Toto README, `ARCHITECTURE.md` a `AGENTS.md` se také nekopírují do webu.
+Původní auditní zdroj zůstává v `_archive/audit/index.html`. Veřejné `/audit/` automaticky přechází na `/services/backend-diagnostics/` pomocí HTML meta refresh; má `noindex`, canonical na cílovou stránku a běžný záložní odkaz. Jde o přesměrování ve statickém HTML, nikoli serverový HTTP 301. Ostatní existující veřejné cesty zůstaly zachované. Toto README, `ARCHITECTURE.md` a `AGENTS.md` se také nekopírují do webu.
 
 ## Kontrola před zveřejněním
 
 - Spustím build a projdu skutečný `_site/`, včetně EN/CS navigace a přepínání jazyků.
 - Ověřím odkazy, obrázky, mobilní šířku, kód a tabulky; web musí fungovat bez JavaScriptu.
-- Zkontroluji `lang`, canonical, `hreflang` a nepřítomnost neveřejných souborů.
+- Zkontroluji `lang`, canonical, `hreflang`, `sitemap.xml`, `robots.txt` a nepřítomnost neveřejných souborů. Sitemap vzniká nativním Liquidem z publikovaných stránek a kolekcí; vynechává přesměrování, `noindex` a prázdné kategorie.
 - Projdu `git diff` a `git status`; do Gitu nepatří generovaný výstup.
 
 Nasazení neměním bez samostatného rozhodnutí. `CNAME` obsahuje `michalnavratil.com`; workflow `.github/workflows/static.yml.disabled` je vypnuté a nespouští Jekyll. Skutečné nastavení publikace v GitHub Pages není uložené v tomto repozitáři.

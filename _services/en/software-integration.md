@@ -1,12 +1,13 @@
 ---
 lang: en
 translation_key: software-integration
-title: Software Integration & Automation
+title: Integration & Automation
 description: Focused integrations and automation for existing business applications and repetitive data processing.
-summary: Connect existing business software and automate repetitive data transfers, validation and reporting.
+summary: System integration, data synchronisation and workflow automation.
 permalink: /services/software-integration/
 published: true
 order: 20
+parent: business-systems
 enquiry_subject: Software integration and automation enquiry
 ---
 
@@ -27,4 +28,6 @@ We agree on the data flow, ownership of data, expected volumes, access, failure 
 
 I aim to fit the solution into your existing infrastructure, keep it understandable and document its operation. Implementation and any ongoing maintenance have separately agreed scopes and prices.
 
-If the problem or the available options are still unclear, the [Business Systems & Integration Assessment]({% link _services/en/integration-assessment.md %}) can be the first step.
+If the problem or the available options are still unclear, the [Business Systems Assessment]({% link _services/en/integration-assessment.md %}) can be the first step.
+
+You can commission implementation directly when your requirement is sufficiently defined. A paid assessment is not mandatory; assessment, implementation and any ongoing maintenance are separate services with separately agreed scopes and prices.

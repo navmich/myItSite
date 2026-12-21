@@ -1,4 +1,4 @@
-identity: Nezávislý technologický konzultant a softwarový inženýr
+identity: Nezávislý softwarový inženýr a konzultant
 skip_link: Přejít na obsah
 navigation_label: Hlavní navigace
 language_label: Jazyk
@@ -9,28 +9,31 @@ nav:
   articles: Články
   about: O mně
   contact: Kontakt
-service_cta: Probrat váš problém
-engagements: Přijímám vybrané konzultace, projekty propojení systémů, automatizace a vývoje softwaru i B2B spolupráce na vývoji. Spolupráce je možná na dálku i osobně podle domluvy.
+service_cta: Napište mi
+engagements: Přijímám vybrané zakázky v diagnostice backendu, firemních systémech a vývoji softwaru na míru i B2B spolupráce na vývoji. Spolupráce je možná na dálku i osobně podle domluvy.
 home:
-  headline: Méně ruční práce. Lepší využití vašich systémů.
-  intro: Pomáhám firmám zjednodušovat provoz, propojovat stávající software a automatizovat opakované činnosti bez zbytečného nahrazování nástrojů, které už používají.
+  headline: Spolehlivé systémy. Efektivní provoz.
+  intro: Pomáhám firmám a vývojovým týmům diagnostikovat problémy backendu, zlepšovat stávající systémy a podle potřeby vyvíjet účelová softwarová řešení.
   primary_cta: Nabízené služby
-  secondary_cta: Probrat váš problém
-  enquiry_subject: Propojení systémů a zjednodušení práce
-  hero_note: Od pochopení problému k realizaci řešení, které dává ekonomický smysl.
-  services_title: Kde můžeme začít
+  secondary_cta: Napište mi
+  enquiry_subject: Software a konzultace – poptávka
+  hero_note: Nezávislé posouzení, praktická doporučení a realizace podle potřeby.
+  services_title: Tři oblasti spolupráce
   articles_title: Články a poznatky
-  articles_intro: Články o efektivitě firem, technologických rozhodnutích a vývoji spolehlivého softwaru. Praktický pohled na podnikání i reprodukovatelné technické experimenty.
+  articles_intro: Reprodukovatelné laboratorní experimenty, technické analýzy, produkční případové studie a postřehy z podnikání. Vždy s jasným původem podkladů.
   articles_cta: Přejít na články
   about_title: O mně
-  about_intro: Jsem nezávislý technologický konzultant a softwarový inženýr s více než osmi lety zkušeností s vývojem softwaru. Propojuji praktické potřeby firem s dobře udržovatelnými softwarovými řešeními.
+  about_intro: Jsem nezávislý softwarový inženýr a konzultant s více než osmi lety zkušeností s vývojem softwaru. Při řešení problémů propojuji technický, obchodní a ekonomický pohled.
   about_cta: Více o mém zázemí a přístupu
   contact_title: Co byste chtěli zlepšit?
   contact_cta: Co uvést v úvodní zprávě
+  economics_title: Dává změna ekonomický smysl?
+  economics_intro: V oblasti Firemní systémy najdete ilustrační situace a srovnání uvolněné kapacity s investicí a průběžnými náklady.
+  economics_cta: Otevřít ekonomickou kalkulačku
 approach:
   title: Ne každý problém potřebuje nový software.
-  intro: Technologie je prostředek, ne cíl. Nejdřív hledám zbytečnou práci, kterou lze odstranit, a potom možnosti lepšího využití stávajících nástrojů. Řešení má zůstat srozumitelné, udržovatelné a spolehlivé.
-  costs: Porovnávám celkové náklady — analýzu, realizaci, licence, provoz, údržbu a zaškolení — s hodnotou, kterou může změna reálně přinést.
+  intro: Začínám problémem a dostupnými podklady. Potíže backendu mohou vyžadovat cílenou opravu; neefektivní práce jednodušší postup nebo lepší využití stávajících nástrojů. Propojení či nový software má vycházet z prokázané potřeby.
+  costs: Porovnávám očekávaný přínos s celkovými náklady, náročností realizace, provozními riziky a následnou údržbou. Malá, dobře podložená změna může být užitečnější než výměna systému.
   technology: Pokud úlohu dostatečně vyřeší běžný software, má přednost. AI je další možný nástroj, pokud její přínos ospravedlní náklady a rizika včetně ochrany dat, spolehlivosti a nutnosti lidské kontroly.
 principles:
   title: Tři zásady mojí práce
@@ -48,14 +51,14 @@ process:
   title: Od pochopení problému k funkčnímu řešení
   steps:
     - title: Analýza
-      description: Pochopení procesu a současného stavu.
+      description: Pochopení problému a současného stavu systému či procesu.
     - title: Doporučení
-      description: Porovnání vhodných možností, přínosů a celkových nákladů.
+      description: Porovnání vhodných možností, přínosů, rizik a celkových nákladů.
     - title: Realizace
-      description: Implementace dohodnutého řešení.
+      description: Provedení dohodnutých změn nebo vývoj účelového řešení.
     - title: Ověření
       description: Kontrola výsledku podle dohodnutých kritérií.
-  choice: Spolupráce může skončit samotnou analýzou. Doporučené změny můžete realizovat vlastními silami nebo využít mé služby. Realizace může využít stávající nástroje nebo jejich propojení a nemusí znamenat vývoj na míru.
+  choice: Jde o možné fáze, nikoli povinný postup. Analýza je samostatná placená služba s písemným výstupem; doporučení můžete realizovat sami nebo s jiným dodavatelem. U jasně vymezeného integračního či vývojového zadání lze začít rovnou realizací. Vývoj na míru i následná údržba jsou samostatnou volbou.
 scenarios:
   title: Situace, na které se můžeme podívat
   notice: Ilustrační situace a možné postupy, nikoli dřívější zákaznické projekty nebo slíbené výsledky. Proveditelnost závisí na dostupných systémech, datech a přístupech.
@@ -118,16 +121,16 @@ calculator:
 about:
   technical_articles: Přejít na technické články a experimenty
 services:
-  intro: Začínám konkrétním problémem. Mohu posoudit možnosti, propojit používaný software nebo vyvinout účelové řešení, pokud stávající nástroje nestačí. Rozsah a výstupy domlouvám před zahájením práce.
-  featured: Kde začít
+  intro: Tři oblasti spolupráce pro majitele firem i vývojové týmy. Analýzy jsou samostatné placené služby s písemným výstupem. Rozsah, podklady, výstupy a cenu domlouváme předem; jasně vymezené integrační či vývojové zadání může přejít rovnou do realizace.
 articles:
-  intro: Praktický pohled na podnikání a technologie i technická zkoumání spolehlivého softwaru. Pokud existuje překlad, zobrazí se přednostně; články v jiném jazyce jsou jasně označené.
+  intro: Reprodukovatelné laboratorní experimenty, technické analýzy, produkční případové studie a postřehy z podnikání. Laboratorní pozorování jsou označená jako experimenty včetně postupu, podkladů a omezení. Pokud existuje překlad, zobrazí se přednostně; články v jiném jazyce jsou jasně označené.
   other_language: "Dostupné v jazyce:"
   empty: Zatím zde nejsou žádné publikované články.
   all: Všechny články
   category_navigation: Kategorie článků
   back: Zpět na všechny články
   reading_minutes: min čtení
+  related_services: Související služby
 article_categories:
   business:
     title: Podnikání a technologie
@@ -140,3 +143,9 @@ article_categories:
 sample_report:
   illustrative: Ilustrační ukázka — nejde o zákaznický projekt
   view: Prohlédnout ukázkovou zprávu
+
+article_types:
+  laboratory_experiment: Laboratorní experiment
+  technical_analysis: Technická analýza
+  production_case_study: Produkční případová studie
+  business_insight: Podnikání a technologie

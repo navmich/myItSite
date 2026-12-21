@@ -1,1 +1,4 @@
-<p class="service-cta"><a class="button" href="mailto:{{ site.email }}?subject={{ page.enquiry_subject | url_encode | replace: '+', '%20' }}">{{ page.cta | default: t.service_cta }}</a></p>
+{% assign t = site.data.i18n[page.lang] %}
+{% assign enquiry_subject = include.subject | default: page.enquiry_subject | default: t.home.enquiry_subject %}
+{% assign enquiry_context = include.context | default: page.title %}
+<p class="service-cta"><a class="button" href="mailto:{{ site.email }}?subject={{ enquiry_subject | url_encode | replace: '+', '%20' }}" aria-label="{{ t.service_cta | escape }} — {{ enquiry_context | escape }}">{{ t.service_cta }}</a></p>
