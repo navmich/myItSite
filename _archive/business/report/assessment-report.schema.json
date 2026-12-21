@@ -1,0 +1,2741 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Schema version."
+    },
+    "assessment_id": {
+      "$ref": "#/$defs/identifier",
+      "description": "Assessment id."
+    },
+    "document_language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "cs"
+      ],
+      "description": "Document language."
+    },
+    "report_date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 calendar date (YYYY-MM-DD)."
+    },
+    "consultant": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Consultant."
+    },
+    "executive_summary": {
+      "type": "object",
+      "properties": {
+        "assessment_objective": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Assessment objective."
+        },
+        "key_findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "finding_id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Finding id."
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Summary."
+              }
+            },
+            "required": [
+              "finding_id",
+              "summary"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Key findings."
+        },
+        "recommended_direction": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Summary."
+            },
+            "expected_benefit": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Expected benefit."
+            },
+            "indicative_investment": {
+              "$ref": "#/$defs/costEstimate",
+              "description": "Indicative investment."
+            }
+          },
+          "required": [
+            "summary",
+            "expected_benefit",
+            "indicative_investment"
+          ],
+          "additionalProperties": false,
+          "description": "Recommended direction."
+        }
+      },
+      "required": [
+        "assessment_objective",
+        "key_findings",
+        "recommended_direction"
+      ],
+      "additionalProperties": false,
+      "description": "1. Executive Summary. Inputs: client objectives and scope (BC-03..05), consultant findings, research and analysis."
+    },
+    "current_state": {
+      "type": "object",
+      "properties": {
+        "business_context_and_scope": {
+          "type": "object",
+          "properties": {
+            "company_name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Company name."
+            },
+            "business_activity": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Business activity."
+            },
+            "operational_context": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Operational context."
+            },
+            "assessed_area": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Assessed area."
+            },
+            "business_objectives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0,
+              "description": "Business objectives."
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Scope."
+            },
+            "exclusions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0,
+              "description": "Exclusions."
+            }
+          },
+          "required": [
+            "company_name",
+            "business_activity",
+            "operational_context",
+            "assessed_area",
+            "business_objectives",
+            "scope",
+            "exclusions"
+          ],
+          "additionalProperties": false,
+          "description": "Business context and scope."
+        },
+        "workflows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reportWorkflow"
+          },
+          "minItems": 0,
+          "description": "Workflows."
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/system"
+          },
+          "minItems": 0,
+          "description": "Systems."
+        },
+        "data_domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataDomain"
+          },
+          "minItems": 0,
+          "description": "Data domains."
+        },
+        "transfers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transfer"
+          },
+          "minItems": 0,
+          "description": "Transfers."
+        },
+        "baseline_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Explain the coverage and quality of the baseline, including missing metrics."
+        },
+        "baseline_metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metric"
+          },
+          "minItems": 0,
+          "description": "Baseline metrics."
+        },
+        "baseline_costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/baselineCost"
+          },
+          "minItems": 0,
+          "description": "Baseline costs."
+        }
+      },
+      "required": [
+        "business_context_and_scope",
+        "workflows",
+        "systems",
+        "data_domains",
+        "transfers",
+        "baseline_summary",
+        "baseline_metrics",
+        "baseline_costs"
+      ],
+      "additionalProperties": false,
+      "description": "2. Current State. Inputs: BC, WF, SD and OM answers; independent verification and synthesis."
+    },
+    "findings_and_risks": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          },
+          "minItems": 0,
+          "description": "Findings."
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/risk"
+          },
+          "minItems": 0,
+          "description": "Risks."
+        }
+      },
+      "required": [
+        "findings",
+        "risks"
+      ],
+      "additionalProperties": false,
+      "description": "3. Findings & Risks. Inputs: reported PR issues and future changes, verified evidence, research and consultant analysis."
+    },
+    "target_outcomes": {
+      "type": "object",
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
+          "minItems": 0,
+          "description": "Requirements."
+        },
+        "constraints": {
+          "$ref": "#/$defs/constraints",
+          "description": "Constraints."
+        },
+        "internal_capacity": {
+          "$ref": "#/$defs/capacity",
+          "description": "Internal capacity."
+        },
+        "success_criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Id."
+              },
+              "requirement_id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Requirement id."
+              },
+              "criterion": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Criterion."
+              },
+              "baseline_metric_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "minItems": 0,
+                "description": "Baseline metric refs."
+              },
+              "acceptance_owner": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Acceptance owner."
+              }
+            },
+            "required": [
+              "id",
+              "requirement_id",
+              "criterion",
+              "baseline_metric_refs",
+              "acceptance_owner"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Success criteria."
+        }
+      },
+      "required": [
+        "requirements",
+        "constraints",
+        "internal_capacity",
+        "success_criteria"
+      ],
+      "additionalProperties": false,
+      "description": "4. Target Outcomes. Inputs: BC-04, RC-01..03; consultant refinement agreed with the owner."
+    },
+    "improvement_options": {
+      "type": "object",
+      "properties": {
+        "business_as_usual": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/option"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "const": "OPT-BAU"
+                },
+                "approach": {
+                  "const": "business_as_usual"
+                }
+              }
+            }
+          ],
+          "description": "Business as usual."
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/option"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "approach": {
+                    "enum": [
+                      "process_or_existing_tools",
+                      "integration_or_hybrid",
+                      "custom_development"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "description": "Alternatives."
+        },
+        "excluded_approaches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "approach": {
+                "type": "string",
+                "enum": [
+                  "process_or_existing_tools",
+                  "integration_or_hybrid",
+                  "custom_development"
+                ],
+                "description": "Approach."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Reason."
+              }
+            },
+            "required": [
+              "approach",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Excluded approaches."
+        }
+      },
+      "required": [
+        "business_as_usual",
+        "alternatives",
+        "excluded_approaches"
+      ],
+      "additionalProperties": false,
+      "description": "5. Improvement Options. BAU is always present. Inputs: current workflow, requirements, restrictions and capacity; independent product/API research and solution analysis.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "alternatives": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "approach": {
+                        "const": "process_or_existing_tools"
+                      }
+                    },
+                    "required": [
+                      "approach"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "excluded_approaches": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "approach": {
+                        "const": "process_or_existing_tools"
+                      }
+                    },
+                    "required": [
+                      "approach"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "alternatives": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "approach": {
+                        "const": "integration_or_hybrid"
+                      }
+                    },
+                    "required": [
+                      "approach"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "excluded_approaches": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "approach": {
+                        "const": "integration_or_hybrid"
+                      }
+                    },
+                    "required": [
+                      "approach"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "alternatives": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "approach": {
+                        "const": "custom_development"
+                      }
+                    },
+                    "required": [
+                      "approach"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "excluded_approaches": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "approach": {
+                        "const": "custom_development"
+                      }
+                    },
+                    "required": [
+                      "approach"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "options_comparison": {
+      "type": "object",
+      "properties": {
+        "comparison_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency used for comparable totals; document any conversion assumptions."
+        },
+        "comparison_period_months": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Single common horizon for every option; normally 12 or 24 months."
+        },
+        "comparison_matrix": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "option_id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Option id."
+              },
+              "requirements_coverage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "requirement_id": {
+                      "$ref": "#/$defs/identifier",
+                      "description": "Requirement id."
+                    },
+                    "coverage": {
+                      "type": "string",
+                      "enum": [
+                        "met",
+                        "partial",
+                        "not_met",
+                        "unknown"
+                      ],
+                      "description": "Coverage."
+                    },
+                    "notes": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Notes."
+                    }
+                  },
+                  "required": [
+                    "requirement_id",
+                    "coverage",
+                    "notes"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "description": "Requirements coverage."
+              },
+              "operational_complexity": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Operational complexity."
+              },
+              "maintenance_and_supplier_dependency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Maintenance and supplier dependency."
+              },
+              "remaining_risk_summary": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Remaining risk summary."
+              }
+            },
+            "required": [
+              "option_id",
+              "requirements_coverage",
+              "operational_complexity",
+              "maintenance_and_supplier_dependency",
+              "remaining_risk_summary"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "description": "Comparison matrix."
+        },
+        "economic_considerations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/economicsRow"
+          },
+          "minItems": 1,
+          "description": "Economic considerations."
+        }
+      },
+      "required": [
+        "comparison_currency",
+        "comparison_period_months",
+        "comparison_matrix",
+        "economic_considerations"
+      ],
+      "additionalProperties": false,
+      "description": "6. Options Comparison. Combine client baseline/constraints with research and consultant calculations. Matrix investment, recurring cost, duration and manual reduction are rendered from referenced options, without duplicating them."
+    },
+    "recommendation_and_next_steps": {
+      "type": "object",
+      "properties": {
+        "recommended_option_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Recommended option id."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Rationale."
+        },
+        "alternative_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "option_id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Option id."
+              },
+              "reason_not_recommended": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Reason not recommended."
+              }
+            },
+            "required": [
+              "option_id",
+              "reason_not_recommended"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Alternative decisions."
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Id."
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Position."
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Action."
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Owner."
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "description": "Priority."
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "description": "Prerequisites."
+              }
+            },
+            "required": [
+              "id",
+              "position",
+              "action",
+              "owner",
+              "priority",
+              "prerequisites"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Next steps."
+        },
+        "outcome_verification": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "criterion_id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Criterion id."
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Method."
+              },
+              "baseline_metric_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "minItems": 0,
+                "description": "Baseline metric refs."
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Target."
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Owner."
+              },
+              "timing": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Timing."
+              }
+            },
+            "required": [
+              "criterion_id",
+              "method",
+              "baseline_metric_refs",
+              "target",
+              "owner",
+              "timing"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Outcome verification."
+        }
+      },
+      "required": [
+        "recommended_option_id",
+        "rationale",
+        "alternative_decisions",
+        "next_steps",
+        "outcome_verification"
+      ],
+      "additionalProperties": false,
+      "description": "7. Recommendation & Next Steps. Consultant analysis grounded in BC/RC objectives, constraints, capacity and success criteria; BAU can be recommended."
+    },
+    "assumptions_and_limitations": {
+      "type": "object",
+      "properties": {
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier",
+                "description": "Id."
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Statement."
+              },
+              "impact_if_wrong": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Impact if wrong."
+              },
+              "verification_action": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Verification action."
+              },
+              "references": {
+                "$ref": "#/$defs/references",
+                "description": "References."
+              }
+            },
+            "required": [
+              "id",
+              "statement",
+              "impact_if_wrong",
+              "verification_action",
+              "references"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Assumptions."
+        },
+        "information_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "BC-01",
+                    "BC-02",
+                    "BC-03",
+                    "BC-04",
+                    "BC-05",
+                    "WF-01",
+                    "WF-02",
+                    "WF-03",
+                    "WF-04",
+                    "SD-01",
+                    "SD-02",
+                    "SD-03",
+                    "PR-01",
+                    "PR-02",
+                    "PR-03",
+                    "OM-01",
+                    "OM-02",
+                    "OM-03",
+                    "OM-04",
+                    "RC-01",
+                    "RC-02",
+                    "RC-03",
+                    "MC-01",
+                    "MC-02",
+                    "MC-03"
+                  ]
+                },
+                "minItems": 0,
+                "description": "Question ids."
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Description."
+              },
+              "effect_on_conclusions": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Effect on conclusions."
+              },
+              "follow_up": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "description": "Follow up."
+              }
+            },
+            "required": [
+              "question_ids",
+              "description",
+              "effect_on_conclusions",
+              "follow_up"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "description": "Information gaps."
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Limitations."
+        }
+      },
+      "required": [
+        "assumptions",
+        "information_gaps",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "description": "8. Assumptions & Limitations. Inputs: unknown/not-applicable answers and MC-03 follow-ups, unverified research and analytical uncertainty. Not a technical implementation specification."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 0,
+      "description": "Evidence."
+    }
+  },
+  "required": [
+    "schema_version",
+    "assessment_id",
+    "document_language",
+    "report_date",
+    "consultant",
+    "executive_summary",
+    "current_state",
+    "findings_and_risks",
+    "target_outcomes",
+    "improvement_options",
+    "options_comparison",
+    "recommendation_and_next_steps",
+    "assumptions_and_limitations",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://michalnavratil.com/schemas/business-assessment/1.0/report.schema.json",
+  "title": "Business Systems & Integration Assessment — Report v1.0",
+  "description": "Final client-facing decision-support report with eight required sections, an explicit BAU option and transparent unknown/range estimates. JSON Schema validates structure; cross-reference existence, unique entity IDs, range ordering, unit conversions and arithmetic require application or consultant checks. Schema identifiers are not publication endpoints.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Stable identifier; never reuse it for another entity."
+    },
+    "moneyEstimate": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ],
+          "description": "Availability of this estimate; unknown never means zero."
+        },
+        "value": {
+          "type": "number",
+          "description": "Single value; mutually exclusive with lower and upper."
+        },
+        "lower": {
+          "type": "number",
+          "description": "Inclusive lower estimate; use together with upper."
+        },
+        "upper": {
+          "type": "number",
+          "description": "Inclusive upper estimate; must not be less than lower (application check)."
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "measured",
+            "estimated",
+            "reported"
+          ],
+          "description": "How a known value was obtained."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Explanation of the estimate or unavailable information."
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Supporting evidence identifiers."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 alphabetic currency code; use one comparison currency or document conversion assumptions."
+        },
+        "billing_period": {
+          "type": "string",
+          "enum": [
+            "one_time",
+            "hour",
+            "day",
+            "week",
+            "month",
+            "year",
+            "occurrence",
+            "comparison_period"
+          ],
+          "description": "Period or basis of the monetary amount; comparison_period uses the report horizon."
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "currency",
+              "billing_period",
+              "basis"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "value"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "lower"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "upper"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "lower",
+                  "upper"
+                ],
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "lower"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                },
+                {
+                  "required": [
+                    "basis"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_applicable"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "notes"
+            ]
+          }
+        }
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ],
+          "description": "Availability of this estimate; unknown never means zero."
+        },
+        "value": {
+          "type": "number",
+          "description": "Single value; mutually exclusive with lower and upper.",
+          "minimum": 0
+        },
+        "lower": {
+          "type": "number",
+          "description": "Inclusive lower estimate; use together with upper.",
+          "minimum": 0
+        },
+        "upper": {
+          "type": "number",
+          "description": "Inclusive upper estimate; must not be less than lower (application check).",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "measured",
+            "estimated",
+            "reported"
+          ],
+          "description": "How a known value was obtained."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Explanation of the estimate or unavailable information."
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Supporting evidence identifiers."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "items",
+            "minutes",
+            "hours",
+            "days",
+            "weeks",
+            "months",
+            "percent",
+            "other"
+          ],
+          "description": "Quantity unit; percent values are between 0 and 100."
+        },
+        "unit_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Required when unit is other."
+        },
+        "period": {
+          "type": "string",
+          "enum": [
+            "none",
+            "per_occurrence",
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "description": "Rate denominator; none means an absolute quantity or duration."
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit",
+              "period",
+              "basis"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "value"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "lower"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "upper"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "lower",
+                  "upper"
+                ],
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "lower"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                },
+                {
+                  "required": [
+                    "basis"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_applicable"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "notes"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unit": {
+                "const": "other"
+              }
+            },
+            "required": [
+              "unit"
+            ]
+          },
+          "then": {
+            "required": [
+              "unit_label"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unit": {
+                "const": "percent"
+              }
+            },
+            "required": [
+              "unit"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number",
+                "maximum": 100
+              },
+              "lower": {
+                "type": "number",
+                "maximum": 100
+              },
+              "upper": {
+                "type": "number",
+                "maximum": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "costEstimate": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/moneyEstimate"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lower": {
+              "type": "number",
+              "minimum": 0
+            },
+            "upper": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "description": "Non-negative financial cost or budget; unavailable amounts carry no numeric value."
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Title."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "interview",
+            "document",
+            "export",
+            "observation",
+            "public_reference",
+            "other"
+          ],
+          "description": "Kind."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Document path, URL or concise reference; no credentials."
+        },
+        "recorded_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "ISO 8601 calendar date (YYYY-MM-DD); null means unknown."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Notes."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "location",
+        "recorded_on"
+      ],
+      "additionalProperties": false
+    },
+    "system": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Name."
+        },
+        "purpose": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Purpose."
+        },
+        "owner_or_supplier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Owner or supplier."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "owner_or_supplier"
+      ],
+      "additionalProperties": false
+    },
+    "dataDomain": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Name."
+        },
+        "origin_system_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "System identifier, or null when unknown."
+        },
+        "maintained_in_system_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Authoritative maintenance location, or null when unknown."
+        },
+        "business_owner": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Business owner."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "origin_system_id",
+        "maintained_in_system_id",
+        "business_owner"
+      ],
+      "additionalProperties": false
+    },
+    "transfer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "from_system_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "From system id."
+        },
+        "to_system_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "To system id."
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "import_export",
+            "integration",
+            "other",
+            "unknown"
+          ],
+          "description": "Method."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Description."
+        }
+      },
+      "required": [
+        "id",
+        "from_system_id",
+        "to_system_id",
+        "method",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "processStep": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "workflow_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Workflow id."
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Position."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Action."
+        },
+        "performed_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Performed by."
+        },
+        "system_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Known system IDs; systems_unknown distinguishes unknown systems from confirmed none."
+        },
+        "systems_unknown": {
+          "type": "boolean",
+          "description": "True if the systems used by this step are not yet known."
+        }
+      },
+      "required": [
+        "id",
+        "workflow_id",
+        "position",
+        "action",
+        "performed_by",
+        "system_ids",
+        "systems_unknown"
+      ],
+      "additionalProperties": false
+    },
+    "manualTask": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "workflow_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Workflow id."
+        },
+        "step_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Step id."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Description."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "repeated",
+            "manual_and_repeated"
+          ],
+          "description": "Kind."
+        }
+      },
+      "required": [
+        "id",
+        "workflow_id",
+        "step_id",
+        "description",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "handoverOrException": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "workflow_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Workflow id."
+        },
+        "step_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Step id."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "handover",
+            "exception"
+          ],
+          "description": "Kind."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Description."
+        },
+        "current_handling": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Current handling."
+        },
+        "responsible_party": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Responsible party."
+        }
+      },
+      "required": [
+        "id",
+        "workflow_id",
+        "step_id",
+        "kind",
+        "description",
+        "current_handling",
+        "responsible_party"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "workflow_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Workflow id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Name."
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "What is counted and whether time is per person, per case or combined."
+        },
+        "amount": {
+          "$ref": "#/$defs/measurement",
+          "description": "Amount."
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Evidence refs."
+        }
+      },
+      "required": [
+        "id",
+        "workflow_id",
+        "name",
+        "definition",
+        "amount",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "baselineCost": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Name."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "software",
+            "operations",
+            "staff_hourly",
+            "manual_work_value",
+            "other"
+          ],
+          "description": "Kind."
+        },
+        "amount": {
+          "$ref": "#/$defs/costEstimate",
+          "description": "Amount."
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Evidence refs."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "amount",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Description."
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "mandatory",
+            "preference"
+          ],
+          "description": "Priority."
+        },
+        "success_criterion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Measurable or otherwise verifiable acceptance outcome; null if not agreed."
+        },
+        "acceptance_owner": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Acceptance owner."
+        },
+        "baseline_metric_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Baseline metric ids."
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "priority",
+        "success_criterion",
+        "acceptance_owner",
+        "baseline_metric_ids"
+      ],
+      "additionalProperties": false
+    },
+    "capacity": {
+      "type": "object",
+      "properties": {
+        "implementation_owner": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Implementation owner."
+        },
+        "implementation_capacity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Implementation capacity."
+        },
+        "maintenance_owner": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Maintenance owner."
+        },
+        "maintenance_capacity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Maintenance capacity."
+        },
+        "supplier_involvement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Supplier involvement."
+        }
+      },
+      "required": [
+        "implementation_owner",
+        "implementation_capacity",
+        "maintenance_owner",
+        "maintenance_capacity",
+        "supplier_involvement"
+      ],
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "retained_system_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Retained system ids."
+        },
+        "retained_process_elements": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Retained process elements."
+        },
+        "budget": {
+          "$ref": "#/$defs/costEstimate",
+          "description": "Budget."
+        },
+        "timing": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Timing."
+        },
+        "acceptable_change": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Acceptable change."
+        },
+        "data_handling": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Relevant data handling and access constraints, not a separate security or compliance audit."
+        },
+        "operational_constraints": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Operational constraints."
+        }
+      },
+      "required": [
+        "retained_system_ids",
+        "retained_process_elements",
+        "budget",
+        "timing",
+        "acceptable_change",
+        "data_handling",
+        "operational_constraints"
+      ],
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "object",
+      "properties": {
+        "checklist_question_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "BC-01",
+              "BC-02",
+              "BC-03",
+              "BC-04",
+              "BC-05",
+              "WF-01",
+              "WF-02",
+              "WF-03",
+              "WF-04",
+              "SD-01",
+              "SD-02",
+              "SD-03",
+              "PR-01",
+              "PR-02",
+              "PR-03",
+              "OM-01",
+              "OM-02",
+              "OM-03",
+              "OM-04",
+              "RC-01",
+              "RC-02",
+              "RC-03",
+              "MC-01",
+              "MC-02",
+              "MC-03"
+            ]
+          },
+          "minItems": 0,
+          "description": "Checklist question ids."
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Evidence ids."
+        }
+      },
+      "required": [
+        "checklist_question_ids",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "reported",
+            "assumption"
+          ],
+          "description": "Classification."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Title."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Description."
+        },
+        "business_impact": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Business impact."
+        },
+        "workflow_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Workflow ids."
+        },
+        "step_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Step ids."
+        },
+        "references": {
+          "$ref": "#/$defs/references",
+          "description": "References."
+        },
+        "verification_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "How the finding was verified, what was only reported, or how the assumption should be checked."
+        }
+      },
+      "required": [
+        "id",
+        "classification",
+        "title",
+        "description",
+        "business_impact",
+        "workflow_ids",
+        "step_ids",
+        "references",
+        "verification_note"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "const": "confirmed"
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "properties": {
+              "references": {
+                "type": "object",
+                "properties": {
+                  "evidence_ids": {
+                    "type": "array",
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "risk": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Description."
+        },
+        "consequence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Consequence."
+        },
+        "likelihood": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "description": "Likelihood."
+        },
+        "impact": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ],
+          "description": "Impact."
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Dependencies."
+        },
+        "references": {
+          "$ref": "#/$defs/references",
+          "description": "References."
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "consequence",
+        "likelihood",
+        "impact",
+        "dependencies",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "reportWorkflow": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Name."
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Trigger."
+        },
+        "completion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "What successful completion means; null when unknown."
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/processStep"
+          },
+          "minItems": 0,
+          "description": "Steps."
+        },
+        "manual_tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manualTask"
+          },
+          "minItems": 0,
+          "description": "Manual tasks."
+        },
+        "handovers_and_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/handoverOrException"
+          },
+          "minItems": 0,
+          "description": "Handovers and exceptions."
+        },
+        "diagram_evidence_ref": {
+          "$ref": "#/$defs/identifier",
+          "description": "Diagram evidence ref."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "trigger",
+        "completion",
+        "steps",
+        "manual_tasks",
+        "handovers_and_exceptions"
+      ],
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Name."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Role."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "commercial",
+            "open_source",
+            "internal",
+            "other",
+            "unknown"
+          ],
+          "description": "Kind."
+        },
+        "licence_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Licence note."
+        },
+        "price": {
+          "$ref": "#/$defs/costEstimate",
+          "description": "Price."
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Source url."
+        },
+        "verified_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "ISO 8601 calendar date (YYYY-MM-DD); null means unknown."
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "kind",
+        "licence_note",
+        "price",
+        "source_url",
+        "verified_on"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Id."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Title."
+        },
+        "approach": {
+          "type": "string",
+          "enum": [
+            "business_as_usual",
+            "process_or_existing_tools",
+            "integration_or_hybrid",
+            "custom_development"
+          ],
+          "description": "Approach."
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Overview."
+        },
+        "proposed_workflow": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Summary."
+            },
+            "workflow_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/identifier"
+              },
+              "minItems": 0,
+              "description": "Workflow refs."
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Position."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Description."
+                  },
+                  "responsibility": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Responsibility."
+                  }
+                },
+                "required": [
+                  "position",
+                  "description",
+                  "responsibility"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "description": "Changes."
+            }
+          },
+          "required": [
+            "summary",
+            "workflow_refs",
+            "changes"
+          ],
+          "additionalProperties": false,
+          "description": "Proposed workflow."
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/product"
+          },
+          "minItems": 0,
+          "description": "Products."
+        },
+        "finding_ids_addressed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "description": "Finding ids addressed."
+        },
+        "expected_benefits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Expected benefits."
+        },
+        "advantages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Advantages."
+        },
+        "trade_offs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Trade offs."
+        },
+        "one_time_cost": {
+          "$ref": "#/$defs/costEstimate",
+          "description": "One time cost."
+        },
+        "recurring_cost": {
+          "$ref": "#/$defs/costEstimate",
+          "description": "Recurring cost."
+        },
+        "implementation_duration": {
+          "$ref": "#/$defs/measurement",
+          "description": "Implementation duration."
+        },
+        "expected_manual_work_reduction": {
+          "$ref": "#/$defs/measurement",
+          "description": "Expected manual work reduction."
+        },
+        "remaining_risks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Remaining risks."
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "description": "Dependencies."
+        },
+        "references": {
+          "$ref": "#/$defs/references",
+          "description": "References."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "approach",
+        "overview",
+        "proposed_workflow",
+        "products",
+        "finding_ids_addressed",
+        "expected_benefits",
+        "advantages",
+        "trade_offs",
+        "one_time_cost",
+        "recurring_cost",
+        "implementation_duration",
+        "expected_manual_work_reduction",
+        "remaining_risks",
+        "dependencies",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "economicsRow": {
+      "type": "object",
+      "properties": {
+        "option_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Option id."
+        },
+        "total_cost": {
+          "$ref": "#/$defs/costEstimate",
+          "description": "Total cost."
+        },
+        "cash_savings": {
+          "$ref": "#/$defs/moneyEstimate",
+          "description": "Cash savings."
+        },
+        "released_capacity": {
+          "$ref": "#/$defs/measurement",
+          "description": "Released capacity."
+        },
+        "capacity_valuation": {
+          "$ref": "#/$defs/moneyEstimate",
+          "description": "Capacity valuation."
+        },
+        "net_economic_benefit": {
+          "$ref": "#/$defs/moneyEstimate",
+          "description": "Net economic benefit."
+        },
+        "payback": {
+          "$ref": "#/$defs/measurement",
+          "description": "Payback."
+        },
+        "payback_basis": {
+          "type": "string",
+          "enum": [
+            "released_capacity",
+            "cash_savings",
+            "mixed",
+            "not_calculated"
+          ],
+          "description": "Payback basis."
+        },
+        "calculation_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "State inputs, periods, assumptions and whether capacity can be productively used; do not imply automatic payroll savings."
+        }
+      },
+      "required": [
+        "option_id",
+        "total_cost",
+        "cash_savings",
+        "released_capacity",
+        "capacity_valuation",
+        "net_economic_benefit",
+        "payback",
+        "payback_basis",
+        "calculation_note"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "payback": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "known"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "payback"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payback_basis": {
+                "enum": [
+                  "released_capacity",
+                  "cash_savings",
+                  "mixed"
+                ]
+              },
+              "payback": {
+                "type": "object",
+                "properties": {
+                  "unit": {
+                    "const": "months"
+                  },
+                  "period": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "payback_basis": {
+                "const": "not_calculated"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
