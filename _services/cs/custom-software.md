@@ -1,6 +1,7 @@
 ---
 lang: cs
 translation_key: custom-software
+audience: Pro firmy a vývojové týmy
 title: Vývoj softwaru na míru
 description: Účelová softwarová řešení pro jasně vymezené potřeby firmy, pokud nestačí existující produkty nebo jejich propojení.
 summary: Účelová softwarová řešení pro konkrétní potřeby firem i vývojových týmů.
@@ -12,9 +13,9 @@ icon: custom-software
 enquiry_subject: Vývoj softwaru na míru – poptávka
 ---
 
-Vyvíjím účelová softwarová řešení, pokud danou potřebu nedokáže pokrýt vhodný existující produkt nebo jednoduché propojení aplikací. Výchozím bodem je jasně popsaný problém a zvládnutelný rozsah.
+Vyvíjím účelové aplikace, backendové služby, API a specializované nástroje pro jasně vymezený problém a zvládnutelný rozsah.
 
-Integrace propojuje schopnosti, které existující produkty už nabízejí. Vývoj na míru vytváří novou, samostatně užitečnou funkcionalitu. Může jít o samostatnou zakázku nebo zvlášť vymezenou realizaci po analýze; předchozí analýza ani integrační projekt nejsou podmínkou.
+Integrace propojuje schopnosti existujících produktů; vývoj na míru vytváří novou funkcionalitu. Může jít o samostatnou zakázku nebo o realizaci po analýze.
 
 ## Možný rozsah
 
@@ -25,7 +26,7 @@ Integrace propojuje schopnosti, které existující produkty už nabízejí. Vý
 
 ## Jak k vývoji přistupuji
 
-Před realizací si vymezíme požadavky, omezení a podmínky převzetí. Upřednostňuji nezbytné minimum složitosti, udržovatelný kód, integritu dat a spolehlivý provoz. Součástí je dokumentace přiměřená řešení.
+Vymezíme požadavky, omezení a podmínky převzetí a navrhnu nejjednodušší dostatečné řešení. Při realizaci dbám na udržovatelný kód, integritu dat a spolehlivý provoz; výsledek ověřím podle dohodnutých kritérií. Dokumentace odpovídá rozsahu řešení.
 
 Způsob předání, odpovědnost za nasazení, ověření a případná další údržba jsou součástí dohody o rozsahu. Větší požadavek může být potřeba zúžit nebo rozdělit na samostatně užitečné kroky.
 

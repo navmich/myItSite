@@ -3,9 +3,10 @@ lang: cs
 translation_key: software-integration
 title: Integrace a automatizace
 description: Propojení stávajících firemních aplikací a automatizace opakovaného zpracování dat.
-summary: Propojení systémů, synchronizace dat a automatizace pracovních postupů.
+summary: Propojení stávajících aplikací, synchronizace dat a automatizace jasně vymezených firemních postupů.
 permalink: /cs/services/software-integration/
 published: true
+economics_calculator: true
 order: 20
 parent: business-systems
 enquiry_subject: Integrace a automatizace – poptávka
@@ -22,12 +23,20 @@ Propojuji stávající firemní aplikace a automatizuji jasně vymezené opakova
 - Pravidelně spouštěné úlohy a automatická příprava reportů.
 - Sledování provozu vytvořených integrací a řešení neúspěšného zpracování.
 
-## Před zahájením realizace
+## Jak realizace probíhá
 
-Dohodneme si tok dat, zdroj rozhodujících údajů, očekávané objemy, přístupy, chování při chybách a způsob ověření výsledku. Proveditelnost závisí na dostupných API, exportech, oprávněních a omezeních dodavatelů. Nelze předem předpokládat kompatibilitu s každým ERP systémem, zařízením nebo uzavřeným rozhraním.
+Vymezíme tok dat, zdroj rozhodujících údajů, objemy, přístupy a chování při chybách i kritéria ověření výsledku. Proveditelnost závisí na API, exportech, oprávněních a omezeních dodavatelů; nelze předpokládat kompatibilitu s každým ERP systémem, zařízením či uzavřeným rozhraním.
 
-Cílem je řešení zapojit do stávající infrastruktury, zachovat jeho srozumitelnost a zdokumentovat provoz. Rozsah a cenu realizace i případné následné údržby domlouváme samostatně.
+Propojím systémy v rámci dohodnutého zadání a vaší infrastruktury, zdokumentuji provoz a ověřím výsledek podle sjednaných kritérií. Realizace a případná další údržba mají samostatně dohodnutý rozsah a cenu.
 
-Pokud zatím není jasné zadání nebo vhodný postup, prvním krokem může být [analýza firemních systémů]({% link _services/cs/integration-assessment.md %}).
+S dostatečně vymezeným zadáním lze přejít rovnou k realizaci bez placené analýzy. Pokud není jasný problém nebo vhodný postup, s výběrem může pomoci [analýza firemních systémů]({% link _services/cs/integration-assessment.md %}).
 
-Realizaci lze objednat přímo, pokud je požadavek dostatečně vymezený. Placená analýza není povinná; analýza, realizace i případná další údržba jsou samostatné služby s odděleně dohodnutým rozsahem a cenou.
+{% include service-cta.html %}
+
+## Konkrétní možnosti a ekonomika změny
+
+Ilustrační situace ukazují možné využití; kalkulačka porovnává uvolněnou kapacitu s investicí a průběžnými náklady. Přínos změny má ospravedlnit její celkové náklady, provozní rizika a údržbu.
+
+{% include business-scenarios.html %}
+
+{% include economics-calculator.html %}

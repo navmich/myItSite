@@ -10,8 +10,9 @@
 {% endfor %}
 {% assign selected_articles = selected_articles | sort: 'date' | reverse %}
 {% assign article_heading = include.heading | default: 'h3' %}
+{% assign article_limit = include.limit | default: selected_articles.size %}
 <ul class="article-list">
-  {% for post in selected_articles %}
+  {% for post in selected_articles limit: article_limit %}
     {% assign article_language = site.data.languages | where: 'code', post.lang | first %}
   <li>
     <{{ article_heading }}><a href="{{ post.url | relative_url }}" lang="{{ post.lang }}" hreflang="{{ post.lang }}">{{ post.title | escape }}</a></{{ article_heading }}>

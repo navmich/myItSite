@@ -1,43 +1,38 @@
 ---
 lang: en
 translation_key: backend-diagnostics
+audience: For CTOs, technical leads and engineering teams
 title: Backend Diagnostics
-subtitle: Evidence-based investigation of backend performance, data correctness and reliability.
+subtitle: Identify performance bottlenecks, data consistency issues and reliability risks through focused, evidence-based technical assessments.
 description: Targeted Performance Assessment and Data Consistency Assessment for backend systems. Independent paid diagnostics with evidence, recommendations and explicit limitations.
 summary: Performance, correctness and reliability of backend systems.
 permalink: /services/backend-diagnostics/
 published: true
 order: 10
 icon: backend-diagnostics
-availability_note: Available separately or as a combined assessment, depending on the problem.
+availability_note: Available separately or as a combined assessment.
 enquiry_subject: Backend diagnostics – combined or individual assessment enquiry
 assessments:
   - id: performance-assessment
     title: Performance Assessment
-    summary: Latency, throughput, JVM behaviour, database bottlenecks and resource utilisation.
+    summary: Slow applications, high latency, database bottlenecks and resource utilisation.
     enquiry_subject: Performance Assessment enquiry
   - id: data-consistency-assessment
     title: Data Consistency Assessment
-    summary: Transactions, concurrency, idempotency, event processing, retries and replay.
+    summary: Inconsistent data, duplicate events, transaction failures and unreliable processing.
     enquiry_subject: Data Consistency Assessment enquiry
 ---
 
-Backend problems are often difficult because the visible symptom is not where the problem originates. A slow API may involve database queries, locking, a connection pool or application code. A duplicated business operation may involve retry behaviour, transaction boundaries or missing idempotency.
+{% include service-list.html assessments=page.assessments heading='h2' %}
 
-I investigate **one or several agreed problems, components or risks**. The aim is to move from symptoms and assumptions to evidence, defensible findings and practical next steps. Performance Assessment and Data Consistency Assessment are **independent paid services with written outputs**. They can be commissioned separately or combined; Backend Diagnostics is the service area, not an additional assessment.
-
-## Who this is for
-
-Engineering teams, technical leads, CTOs and software companies with a concrete backend concern or a defined risk to investigate. The relevant technical areas below are possible subjects of an individually agreed assessment, rather than a claim of extensive production experience in every discipline.
+{{ page.availability_note }} Each assessment is a standalone paid service with a written report.
 
 {% assign performance_assessment = page.assessments | first %}
 <h2 class="assessment-section" id="{{ performance_assessment.id }}">{{ performance_assessment.title }}</h2>
 
-Assess a specific performance problem or risk and identify what the available evidence supports.
-
 ### Typical problems
 
-- Unexpectedly high response times or increasing tail latency.
+- Slow API responses or increasing tail latency; possible causes include queries, locks, connection pools or application code.
 - Database bottlenecks, locking or contention.
 - High resource utilisation or degradation under load.
 - Unexplained throughput limitations.
@@ -58,11 +53,10 @@ Assess a specific performance problem or risk and identify what the available ev
 {% assign consistency_assessment = page.assessments | last %}
 <h2 class="assessment-section" id="{{ consistency_assessment.id }}">{{ consistency_assessment.title }}</h2>
 
-Assess a specific concern about data correctness or the reliability of its processing.
-
 ### Typical problems
 
-- Duplicate event processing or inconsistent business records.
+- Duplicate business operations or events, potentially involving retries, transaction boundaries or missing idempotency.
+- Inconsistent business records.
 - Missing or incorrectly processed events.
 - Race conditions or incorrect transaction boundaries.
 - Unreliable retry, failure recovery or replay behaviour.
@@ -80,17 +74,17 @@ Assess a specific concern about data correctness or the reliability of its proce
 
 {% include service-cta.html subject=consistency_assessment.enquiry_subject context=consistency_assessment.title %}
 
-The technical areas can overlap. The distinction follows the outcome you need, rather than the technology involved. When both performance and correctness are relevant, we can agree on a **combined assessment** with a shared scope and written output.
+The technical areas can overlap; the assessment follows the outcome you need, rather than a rigid technology boundary.
 
 ## How the assessment works
 
-1. Define the symptoms, business or technical impact, questions and boundaries.
-2. Agree on the required evidence, access, written deliverables and price before work starts.
-3. Review available metrics, logs, traces and diagnostic data, together with relevant code, configuration and architecture.
-4. Form hypotheses and test them against the evidence. Use controlled, reproducible experiments where feasible and agreed.
-5. Document findings and risks, prioritise recommendations and propose remediation and verification options.
+1. Define the problem, impact and scope; agree on evidence, access, written deliverables and price.
+2. Review available metrics, logs, traces and diagnostic data, together with relevant code, configuration and architecture.
+3. Form hypotheses and investigate them against the evidence, using controlled, reproducible experiments where feasible and agreed.
+4. Document findings, risks, missing evidence and unresolved hypotheses.
+5. Recommend next steps, remediation options and ways to verify the result.
 
-**Read-only diagnostics are preferred.** Production interventions, load tests and configuration changes are not automatic parts of the service and require a separate agreement. If evidence is insufficient, the report identifies the gap and the next information needed.
+**Read-only diagnostics are preferred.** Production interventions, load tests and configuration changes are not automatic parts of the service and require a separate agreement.
 
 ## What you receive
 
@@ -108,8 +102,6 @@ Confirmed findings, hypotheses and recommendations are clearly separated. A root
 
 ## Scope and limitations
 
-This is a targeted assessment, not a comprehensive architecture audit, security audit or certification. It does not include unlimited production incident management or an automatic commitment to implement fixes.
+The assessment covers only the agreed problems, components or risks. It is not a comprehensive architecture or security audit, certification or unlimited production incident management.
 
-The available evidence may not establish the cause of every incident. I do not guarantee problem resolution or a particular performance improvement. Scope, required inputs, written outputs and price are agreed in advance.
-
-You can implement the recommendations yourself, use another supplier or request separately scoped implementation. A well-defined implementation requirement can also be discussed directly, without a compulsory paid assessment first.
+The evidence may not establish the cause of every incident; problem resolution or a specific performance improvement cannot be guaranteed. Implementation is agreed separately. You can act on the recommendations yourself or use another supplier.

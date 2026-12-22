@@ -2,9 +2,9 @@
 lang: en
 translation_key: integration-assessment
 title: Business Systems Assessment
-subtitle: A clear view of your workflow, practical options and the cost of improving it.
+subtitle: Your workflow, practical options and the economics of change.
 description: Assess a defined business workflow, compare integration and automation options, and receive prioritised recommendations before investing in implementation.
-summary: Workflow analysis, system evaluation, improvement options and economic feasibility.
+summary: Understand where work gets stuck, evaluate existing systems and compare practical improvement options before investing.
 permalink: /services/integration-assessment/
 published: true
 order: 10
@@ -12,9 +12,7 @@ parent: business-systems
 enquiry_subject: Business systems assessment enquiry
 ---
 
-Before buying another application or commissioning software, it helps to understand what is actually slowing the work down. I assess **one agreed workflow or integration problem** and compare practical ways to improve it, including better use of the tools you already have.
-
-This is a standalone paid consulting and diagnostic service for business owners and operations managers, not just a preliminary implementation meeting. You receive a written assessment and prioritised recommendations. The scope, deliverables and fixed assessment price are agreed before work begins; implementation is a separate choice.
+I assess **one agreed workflow or integration problem** before you invest in change. This standalone paid consulting service provides a written report and prioritised recommendations.
 
 {% include service-cta.html %}
 
@@ -26,7 +24,9 @@ This is a standalone paid consulting and diagnostic service for business owners 
 
 ## What I examine
 
-I map the relevant steps, applications and data flows, review available APIs and exports, and look at manual work, duplication and sources of inconsistent information. I consider simplification first, then existing tools, supported integrations and focused custom development where justified.
+I first understand the current process, applications and data flows, using available evidence to identify manual work, duplication and inconsistent information. Then I compare simplification, better use of existing tools, supported integration or automation and focused custom development where justified.
+
+Conventional tools come first. AI is another option only when its benefits justify the costs and risks, including privacy, reliability and human verification.
 
 ## What you receive
 
@@ -45,10 +45,10 @@ Confirmed findings are separated from recommendations and assumptions, so you ca
 
 ## How cooperation works
 
-1. Describe the problem, the systems involved and the desired outcome.
-2. Agree on a bounded scope, required information, deliverables and price.
-3. Review the workflow remotely or on site, preferably using read-only access and existing exports.
-4. Discuss the written assessment, priorities and possible next steps.
+1. Analyse the current workflow and relevant evidence, preferably through read-only access and existing exports.
+2. Evaluate the systems and practical alternatives.
+3. Compare implementation effort, total costs, expected benefits and risks.
+4. Provide written recommendations, priorities and a proposed way to verify the outcome.
 
 You can act on the recommendations independently, use another supplier or request a separate proposal for [Integration & Automation]({% link _services/en/software-integration.md %}) or [Custom Software Development]({% link _services/en/custom-software.md %}). Implementation and ongoing maintenance are scoped and priced separately.
 
@@ -58,10 +58,10 @@ I compare the expected reduction in manual work, errors or delays with the cost 
 
 Released staff time is capacity that may be used elsewhere; it is not automatically a cash saving. If keeping the current approach or making a small process change is the more appropriate option, the recommendation should say so.
 
-You can explore the relationship between released capacity and costs in the [economics calculator]({{ '/services/business-systems/#economics-calculator' | relative_url }}). The values are illustrative assumptions, not a quotation.
+You can explore the relationship between released capacity and costs in the [economics calculator]({{ '/services/software-integration/#economics-calculator' | relative_url }}). The values are illustrative assumptions, not a quotation.
 
 ## Scope and pricing
 
 The assessment covers the agreed workflow, not an unrestricted review of the entire organisation or financial, legal, regulatory or accounting certification. The available evidence may not establish a definitive root cause, and improvements or savings cannot be guaranteed.
 
-We agree on the scope, written deliverables and a fixed assessment price before work begins. Send a short description of the situation to start that conversation.
+Scope, required inputs and price are agreed before work begins.

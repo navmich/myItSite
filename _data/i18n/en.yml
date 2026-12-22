@@ -19,22 +19,14 @@ home:
   enquiry_subject: Software and consulting enquiry
   hero_note: Independent assessment, practical recommendations and implementation where needed.
   services_title: Three areas of focused support
-  articles_title: Articles & Insights
-  articles_intro: Reproducible laboratory experiments, technical analyses, production case studies and business insights. Evidence and its context come first.
+  articles_title: Selected technical articles
+  articles_intro: Reproducible experiments and technical analyses of backend behaviour.
   articles_cta: Browse the articles
   about_title: About me
   about_intro: I am an independent software engineer and consultant with over eight years of software development experience. I combine technical, business and economic perspectives to solve practical problems.
   about_cta: More about my background and approach
   contact_title: What would you like to improve?
   contact_cta: What to include in your enquiry
-  economics_title: Does the business case add up?
-  economics_intro: Explore illustrative workflow scenarios and compare released capacity with investment and ongoing costs in Business Systems.
-  economics_cta: Open the economics calculator
-approach:
-  title: Not every problem needs new software.
-  intro: I start with the problem and the available evidence. A backend issue may need a targeted correction; an inefficient workflow may need a simpler process or better use of existing tools. Integration or new software should follow a demonstrated need.
-  costs: I weigh the expected benefit against total cost, implementation effort, operational risk and ongoing maintenance. A small, well-supported change can be more useful than replacing a system.
-  technology: Conventional software is preferable when it solves the problem adequately. AI is another possible tool when its benefits justify the costs and risks, including privacy, reliability and human verification.
 principles:
   title: Three principles behind my work
   items:
@@ -47,19 +39,8 @@ principles:
     - id: reliability
       title: Reliability
       description: Correct, predictable and sustainable operation.
-process:
-  title: From understanding to a working solution
-  steps:
-    - title: Assessment
-      description: Understand the problem and the current system or workflow.
-    - title: Recommendations
-      description: Compare suitable options, benefits, risks and total costs.
-    - title: Implementation
-      description: Implement the agreed changes or focused software solution.
-    - title: Verification
-      description: Check the result against the agreed criteria.
-  choice: These are possible stages, not a mandatory sequence. An assessment is a standalone paid service with a written output; you can act on its recommendations yourself or use another supplier. A well-defined integration or development request can go straight to implementation. Custom development and ongoing maintenance are separate choices.
 scenarios:
+  link: Illustrative scenarios
   title: Problems worth looking into
   notice: Illustrative situations and possible approaches, not previous customer projects or promised results. Feasibility depends on the available systems, data and access.
   items:
@@ -82,6 +63,7 @@ scenarios:
       problem: Employees copy information from invoices, purchase orders and delivery notes into business systems.
       approach: Document processing, OCR or AI may support extraction and validation, with human checks before uncertain information enters the system.
 calculator:
+  link: Economics calculator
   title: Is automation worth the investment?
   intro: Adjust the assumptions to compare the value of released employee capacity with the initial investment and ongoing costs.
   notice: Illustrative assumptions, not a quotation, guarantee or result from a customer engagement.
@@ -121,7 +103,7 @@ calculator:
 about:
   technical_articles: Explore technical articles and experiments
 services:
-  intro: Three areas of support for business owners and engineering teams. Assessments are independent paid services with written outputs. Scope, evidence, deliverables and price are agreed in advance; a well-defined integration or development request can proceed directly to implementation.
+  intro: Choose the area that matches your problem. Scope and deliverables are agreed before work begins.
 articles:
   intro: Reproducible laboratory experiments, technical analyses, production case studies and business insights. Laboratory observations are identified as experiments, with their methods, evidence and limitations. Translations are preferred where available; articles in other languages are clearly labelled.
   other_language: "Available in:"
@@ -131,6 +113,7 @@ articles:
   back: Back to all articles
   reading_minutes: min read
   related_services: Related services
+  rss_title: Articles & Insights
   rss_link: Subscribe via RSS
   rss_description: All published articles, in all categories and available languages.
 article_categories:

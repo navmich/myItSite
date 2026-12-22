@@ -97,7 +97,7 @@ U laboratorního článku popíšu otázku či hypotézu, metodiku, prostředí 
 
 `related_services` odkazuje přes `service` na `translation_key` služby ve stejném jazyce. Volitelné `assessment` je ID z jejího pole `assessments`, například `performance-assessment` nebo `data-consistency-assessment`. Bez něj vede odkaz na celou oblast či samostatnou službu. Neexistující, vypnuté nebo nepřeložené cíle se nevykreslí; při kontrole před vydáním ověřím, že zamýšlený odkaz skutečně vznikl.
 
-Na homepage se sekce článků zobrazí až při existenci skutečně publikovaného obsahu. Aktuálně jsou oba jazykové koncepty vypnuté.
+Homepage má pořadí hero → oblasti služeb → profesní principy → vybrané technické články → O mně → kontakt. Článková sekce zobrazuje nejvýše tři nejnovější publikované technické články, upřednostní překlad a při jeho absenci označí jazyk originálu. Bez technických článků se celá sekce skryje; samotný businessový článek ji nezapne. Přehledy Articles i RSS nadále obsahují všechny publikované články. Aktuálně jsou oba jazykové koncepty vypnuté.
 
 ### RSS pro čtečky
 
@@ -144,13 +144,13 @@ Stejně jako u článků a služeb je pro zveřejnění potřeba `published: tru
 
 ## O mně a profesní principy
 
-Stránky `/about/` a `/cs/about/` vznikají z `_about/en/index.md` a `_about/cs/index.md`. Mají `translation_key: about`, vlastní jazyk, metadata, permalink a `published: true`; layout i sekce se dědí. Podrobný technologický přehled upravuji zde, na úvodu zůstává krátké představení. Odkaz na technickou kategorii se zobrazí jen při dostupném obsahu, jinak vede na hlavní přehled článků.
+Stránky `/about/` a `/cs/about/` vznikají z `_about/en/index.md` a `_about/cs/index.md`. Mají `translation_key: about`, vlastní jazyk, metadata, permalink a `published: true`; layout i sekce se dědí. Podrobný technologický přehled upravuji zde, na úvodu zůstává krátké představení. Obecné procesní a ekonomické sekce na homepage nejsou; metodiku a principy popisuji v textech konkrétních služeb. Odkaz na technickou kategorii se zobrazí jen při dostupném obsahu, jinak vede na hlavní přehled článků.
 
 Texty tří pilířů jsou pod `principles` ve slovnících, SVG v `_includes/principle-icon.html`. Ikony jsou dekorativní pro čtečky; význam sdělují přilehlé nadpisy a text.
 
 ## Ekonomická kalkulačka
 
-Je na `/services/business-systems/#economics-calculator` a `/cs/services/business-systems/#economics-calculator`, spolu s ilustračními scénáři. Původní kotvy `/#economics-calculator` a `/cs/#economics-calculator` zůstávají jako krátké rozcestí na nové umístění; nejde o další instanci kalkulačky. Analýza firemních systémů odkazuje přímo na kalkulačku v příslušném jazyce. Používá jeden společný include a samostatný vanilla JavaScript, který se načítá jen na stránkách s `economics_calculator: true`. Žádný vstup se neodesílá ani neukládá.
+Je pouze na `/services/software-integration/#economics-calculator` a českém ekvivalentu `/cs/services/software-integration/#economics-calculator`, spolu se šesti ilustračními scénáři pod `#business-scenarios`. Původní kotvy na úvodu (`/#economics-calculator`, `/cs/#economics-calculator`) zůstávají jako krátký odkaz uvnitř karty Firemní systémy. Staré kotvy `#economics-calculator`, `#calculator-title`, `#business-scenarios` a `#scenarios-title` na stránce Business Systems vedou přes odkazy na nové umístění; kalkulačka ani scénáře se tam neduplikují. Analýza firemních systémů odkazuje přímo na kalkulačku v příslušném jazyce. Používá jeden společný include a samostatný vanilla JavaScript, který se načítá jen na stránkách s `economics_calculator: true`. Žádný vstup se neodesílá ani neukládá.
 
 Rozsahy, kroky a výchozí hodnoty jsou v `_data/economics.yml`. Společné jsou počty, hodiny a procenta; `locales.en` má EUR a `locales.cs` CZK. Jde o nezávislé modelové předpoklady, nikoli kurzové přepočty. Texty patří do `calculator` ve slovnících.
 
@@ -175,11 +175,12 @@ Zkopíruji strukturu existující služby do `_services/en/slug.md` a `_services
 - `published: true` pro veřejnou nabídku; bez něj je služba výchozím nastavením nezveřejněná.
 - `order` pro pořadí v přehledech.
 - `parent: business-systems` pro podslužbu; hlavní oblasti `parent` nemají.
+- `audience` pro cílovou skupinu hlavní oblasti; zobrazí se pod názvem na kartě i v úvodu jejího detailu.
 - `icon` pro hlavní oblast (`backend-diagnostics`, `business-systems`, `custom-software`); tvary jsou ve společném SVG include.
 - Volitelné `examples` a `availability_note` pro krátké doplnění karty.
 - `enquiry_subject` pro předmět e-mailu a volitelně `cta` pro text tlačítka.
 
-Layout `service` i sekce navigace se dědí z konfigurace. Úvod i přehled služeb čtou stejná metadata: zobrazí hlavní oblasti podle `order` a jejich publikované podslužby podle `parent`. Samostatné backend assessmenty jsou pole `assessments` v zastřešující stránce (`id`, `title`, `summary`, `enquiry_subject`); její text používá stejná ID a předměty. Další seznamy ručně neupravuji. Novou nabídku zveřejňuji až po vlastním věcném schválení.
+Layout `service` i sekce navigace se dědí z konfigurace. Úvod i přehled služeb čtou stejná metadata: zobrazí hlavní oblasti podle `order` a jejich publikované podslužby podle `parent`. Samostatné backend assessmenty jsou pole `assessments` v zastřešující stránce (`id`, `title`, `summary`, `enquiry_subject`); úvodní přehled i detailní sekce používají stejná ID a předměty. Další seznamy ručně neupravuji. Novou nabídku zveřejňuji až po vlastním věcném schválení.
 
 Službu vypnu nastavením `published: false` v **obou variantách** nebo přesunem do `_archive/`. Pouhé odstranění odkazu stránku nezneveřejní. Pole `status` se nepoužívá; rozhoduje nativní `published`.
 

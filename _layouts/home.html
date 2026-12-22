@@ -32,51 +32,24 @@ layout: default
     {% endfor %}
   </div>
 </section>
-<section class="approach" aria-labelledby="approach-title">
-  <h2 id="approach-title">{{ t.approach.title }}</h2>
-  <p>{{ t.approach.intro }}</p>
-  <p>{{ t.approach.costs }}</p>
-  <p>{{ t.approach.technology }}</p>
-</section>
-<section aria-labelledby="process-title">
-  <h2 id="process-title">{{ t.process.title }}</h2>
-  <ol class="process" role="list">
-    {% for step in t.process.steps %}
-    <li>
-      <span class="process-number" aria-hidden="true">{{ forloop.index }}</span>
-      <div class="process-copy"><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div>
-    </li>
-    {% endfor %}
-  </ol>
-  <p>{{ t.process.choice }}</p>
-</section>
-{% assign business_area = site.services | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', 'business-systems' | first %}
-{% if business_area %}
-<section id="economics-calculator" aria-labelledby="economics-link-title">
-  <h2 id="economics-link-title">{{ t.home.economics_title }}</h2>
-  <p>{{ t.home.economics_intro }}</p>
-  <p><a href="{{ business_area.url | append: '#economics-calculator' | relative_url }}">{{ t.home.economics_cta }} →</a></p>
+{% capture technical_count %}{% include article-count.html category='technical' %}{% endcapture %}
+{% assign technical_count = technical_count | plus: 0 %}
+{% if technical_count > 0 %}
+<section aria-labelledby="articles-title">
+  <h2 id="articles-title">{{ t.home.articles_title }}</h2>
+  <p>{{ t.home.articles_intro }}</p>
+  {% include article-list.html category='technical' limit=3 %}
+  <p><a href="{{ language.prefix | append: '/articles/technical/' | relative_url }}">{{ t.home.articles_cta }} →</a></p>
 </section>
 {% endif %}
-<div class="background-grid">
-  {% capture article_count %}{% include article-count.html %}{% endcapture %}
-  {% assign article_count = article_count | plus: 0 %}
-  {% if article_count > 0 %}
-  <section aria-labelledby="articles-title">
-    <h2 id="articles-title">{{ t.home.articles_title }}</h2>
-    <p>{{ t.home.articles_intro }}</p>
-    <p><a href="{{ language.prefix | append: '/articles/' | relative_url }}">{{ t.home.articles_cta }} →</a></p>
-  </section>
-  {% endif %}
-  {% assign about_page = site.about | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', 'about' | first %}
-  {% if about_page %}
-  <section aria-labelledby="about-title">
-    <h2 id="about-title">{{ t.home.about_title }}</h2>
-    <p>{{ t.home.about_intro }}</p>
-    <p><a href="{{ about_page.url | relative_url }}">{{ t.home.about_cta }} →</a></p>
-  </section>
-  {% endif %}
-</div>
+{% assign about_page = site.about | where: 'published', true | where: 'lang', page.lang | where: 'translation_key', 'about' | first %}
+{% if about_page %}
+<section aria-labelledby="about-title">
+  <h2 id="about-title">{{ t.home.about_title }}</h2>
+  <p>{{ t.home.about_intro }}</p>
+  <p><a href="{{ about_page.url | relative_url }}">{{ t.home.about_cta }} →</a></p>
+</section>
+{% endif %}
 <section class="contact-summary" aria-labelledby="contact-title">
   <h2 id="contact-title">{{ t.home.contact_title }}</h2>
   <p>{{ t.engagements }}</p>

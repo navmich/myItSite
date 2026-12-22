@@ -3,6 +3,7 @@ layout: default
 ---
 <article>
   <h1>{{ page.title | escape }}</h1>
+  {% if page.audience %}<p class="service-audience">{{ page.audience | escape }}</p>{% endif %}
   {% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% endif %}
   {{ content }}
 </article>

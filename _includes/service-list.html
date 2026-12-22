@@ -1,16 +1,22 @@
 {% assign local_services = site.services | where: 'published', true | where: 'lang', page.lang | sort: 'order' %}
-{% if include.parent %}
+{% if include.assessments %}
+  {% assign services = include.assessments %}
+{% elsif include.parent %}
   {% assign services = local_services | where: 'parent', include.parent %}
 {% else %}
   {% assign services = local_services | where_exp: 'service', 'service.parent == nil' %}
 {% endif %}
 {% assign service_heading = include.heading | default: 'h3' %}
-<ul class="service-list{% if include.parent %} service-list-children{% endif %}">
+<ul class="service-list{% if include.parent or include.assessments %} service-list-children{% endif %}">
   {% for service in services %}
   <li>
     {% if service.icon %}{% include principle-icon.html id=service.icon %}{% endif %}
-    <{{ service_heading }}><a href="{{ service.url | relative_url }}">{{ service.title | escape }}</a></{{ service_heading }}>
+    {% assign service_url = service.url %}
+    {% if include.assessments %}{% assign service_url = page.url | append: '#' | append: service.id %}{% endif %}
+    <{{ service_heading }}><a href="{{ service_url | relative_url }}">{{ service.title | escape }}</a></{{ service_heading }}>
+    {% if service.audience %}<p class="service-audience">{{ service.audience | escape }}</p>{% endif %}
     <p>{{ service.summary | escape }}</p>
+    {% unless include.assessments %}
     {% assign children = local_services | where: 'parent', service.translation_key %}
     {% if service.assessments or children.size > 0 %}
     <ul class="service-offerings">
@@ -24,6 +30,11 @@
     {% endif %}
     {% if service.examples %}<p class="small">{{ service.examples | escape }}</p>{% endif %}
     {% if service.availability_note %}<p class="small service-availability">{{ service.availability_note | escape }}</p>{% endif %}
+    {% if page.translation_key == 'home' and service.translation_key == 'business-systems' %}
+      {% assign integration_service = children | where: 'translation_key', 'software-integration' | first %}
+      {% if integration_service %}<p class="small" id="economics-calculator"><a href="{{ integration_service.url | append: '#economics-calculator' | relative_url }}">{{ t.calculator.link }} →</a></p>{% endif %}
+    {% endif %}
+    {% endunless %}
   </li>
   {% endfor %}
 </ul>

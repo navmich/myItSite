@@ -37,7 +37,7 @@ If a simpler solution satisfies the requirements, prefer it. Do not sacrifice co
 - Keep shared HTML, CSS and navigation centrally maintained.
 - Use standard HTML and CSS whenever sufficient.
 - The site must remain functional with JavaScript disabled.
-- The Business Systems economics calculator is an explicitly authorised exception: use a small standalone vanilla JavaScript file with no dependencies. Keep all input and calculations in the browser, without transmission, storage or tracking. Provide a readable static example from the same default assumptions when JavaScript is unavailable. Navigation, language switching and content listings must remain independent of JavaScript.
+- The Integration & Automation economics calculator is an explicitly authorised exception: use a small standalone vanilla JavaScript file with no dependencies. Keep all input and calculations in the browser, without transmission, storage or tracking. Provide a readable static example from the same default assumptions when JavaScript is unavailable. Navigation, language switching and content listings must remain independent of JavaScript.
 - Do not introduce React, Vite, SPA frameworks, a backend, a database, a CMS or external runtime dependencies without explicit approval.
 - Do not add plugins, packages, build steps or third-party services unless necessary and explicitly approved.
 - Follow existing repository conventions unless the task requires changing them.
@@ -164,7 +164,7 @@ Preserve the existing restrained visual identity:
 - Simple shared navigation.
 - Minimal visual decoration.
 
-Represent Pragmatism, Economics and Reliability using the shared, accessible outline SVG icons. Keep the homepage balanced across the three service areas; detailed technology information belongs on the About and service pages. Business scenarios and the economics calculator belong under Business Systems. Service areas reuse the shared outline SVG icon style.
+Represent Pragmatism, Economics and Reliability using the shared, accessible outline SVG icons. Keep the homepage balanced across the three service areas; detailed technology information belongs on the About and service pages. Business scenarios and the single economics calculator belong on Integration & Automation. Keep the homepage limited to the hero, service areas with audiences, principles, genuinely published technical articles, about and contact; service-specific methodology belongs on the corresponding detail page. Service areas reuse the shared outline SVG icon style.
 
 Use semantic HTML, logical heading hierarchy, accessible links, descriptive image alternative text and visible keyboard focus.
 
